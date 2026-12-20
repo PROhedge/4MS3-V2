@@ -59,10 +59,18 @@ const assetsUpload = multer({
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const DB_PATH = path.join(__dirname, "database.db");
+const DATA_DIR = process.env.DATA_DIR || __dirname;
+
+const DB_PATH = path.join(DATA_DIR, "database.db");
 const SESSION_SECRET = process.env.SESSION_SECRET;
-const PRIVATE_DIR = path.join(__dirname, "private");
+
+const PRIVATE_DIR = path.join(DATA_DIR, "private");
 const ACTIVATION_FILE = path.join(PRIVATE_DIR, "activation-codes.txt");
+
+const SESSION_DIR = path.join(DATA_DIR, "sessions");
+const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
+const GALLERY_DIR = path.join(UPLOADS_DIR, "gallery");
+const ASSETS_DIR = path.join(UPLOADS_DIR, "assets");
 
 if (!SESSION_SECRET || SESSION_SECRET.length < 32) {
     throw new Error("Set a SESSION_SECRET of at least 32 characters.");
@@ -420,14 +428,10 @@ if (!hasLearningTitle) {
     saveDatabase();
 }
 
-    fs.mkdirSync(path.join(__dirname, "sessions"), { recursive: true });
-    fs.mkdirSync(path.join(__dirname, "uploads"), { recursive: true });
-    fs.mkdirSync(path.join(__dirname, "uploads", "gallery"), {
-    recursive: true
-});
-fs.mkdirSync(path.join(__dirname, "uploads", "assets"), {
-    recursive: true
-});
+fs.mkdirSync(DATA_DIR, { recursive: true });
+fs.mkdirSync(SESSION_DIR, { recursive: true });
+fs.mkdirSync(GALLERY_DIR, { recursive: true });
+fs.mkdirSync(ASSETS_DIR, { recursive: true });
 
     await seedRoster();
 
@@ -438,7 +442,7 @@ fs.mkdirSync(path.join(__dirname, "uploads", "assets"), {
     app.use(session({
         name: "4ms3.sid",
         store: new FileStore({
-            path: path.join(__dirname, "sessions"),
+            path: SESSION_DIR,
             ttl: 7 * 24 * 60 * 60
         }),
         secret: SESSION_SECRET,
@@ -883,12 +887,7 @@ app.post(
 
             const filename = `${crypto.randomUUID()}.${extension}`;
 
-            const imagePath = path.join(
-                __dirname,
-                "uploads",
-                "gallery",
-                filename
-            );
+            const imagePath = path.join(GALLERY_DIR, filename);
 
             fs.writeFileSync(imagePath, buffer);
 
@@ -978,12 +977,7 @@ app.get("/api/gallery/image/:id", requireLogin, (req, res) => {
         return res.status(400).end();
     }
 
-    const imagePath = path.join(
-        __dirname,
-        "uploads",
-        "gallery",
-        image.filename
-    );
+    const imagePath = path.join(GALLERY_DIR, image.filename);
 
     if (!fs.existsSync(imagePath)) {
         return res.status(404).end();
@@ -1384,11 +1378,9 @@ app.post(
             ).replace(/[\r\n\0]/g, "").slice(0, 200);
 
             const filePath = path.join(
-                __dirname,
-                "uploads",
-                "assets",
-                filename
-            );
+    ASSETS_DIR,
+    filename
+);
 
             fs.writeFileSync(filePath, buffer);
 
@@ -1466,11 +1458,9 @@ app.get("/api/assets/download/:id", requireLogin, (req, res) => {
     }
 
     const filePath = path.join(
-        __dirname,
-        "uploads",
-        "assets",
-        asset.filename
-    );
+    ASSETS_DIR,
+    asset.filename
+);
 
     if (!fs.existsSync(filePath)) {
         return res.status(404).end();
@@ -1515,11 +1505,9 @@ app.delete("/api/admin/assets/:id", requireAdmin, (req, res) => {
     db.run("DELETE FROM assets WHERE id = ?", [id]);
 
     const filePath = path.join(
-        __dirname,
-        "uploads",
-        "assets",
-        asset.filename
-    );
+    ASSETS_DIR,
+    asset.filename
+);
 
     if (fs.existsSync(filePath)) {
         fs.unlinkSync(filePath);
