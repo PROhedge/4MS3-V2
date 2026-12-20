@@ -1,0 +1,838 @@
+
+/* ==============================
+   ADMIN PANEL
+============================== */
+
+.admin-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    min-height: 170px;
+    background: linear-gradient(110deg, #102b50, #101b34 65%, #281528);
+    border: 1px solid rgba(65, 127, 237, .3);
+    border-radius: 10px;
+}
+
+.admin-banner h1 {
+    margin-top: 10px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 35px;
+}
+
+.admin-banner h1 span {
+    color: #438dff;
+}
+
+.admin-banner p {
+    margin-top: 8px;
+    color: #a5b7d1;
+}
+
+.admin-banner-mark {
+    position: absolute;
+    right: 30px;
+    top: 30px;
+    color: rgba(67, 141, 255, .12);
+    font: 800 65px "Orbitron", sans-serif;
+}
+
+.admin-indicator {
+    padding: 7px 11px;
+    color: #ff7885;
+    background: rgba(232, 61, 79, .12);
+    border: 1px solid rgba(232, 61, 79, .3);
+    border-radius: 4px;
+    font: 700 10px "Orbitron", sans-serif;
+    letter-spacing: 1px;
+}
+
+.admin-logout,
+.admin-refresh {
+    padding: 10px 13px;
+    color: #a9c9ff;
+    background: #132440;
+    border: 1px solid rgba(67, 141, 255, .3);
+    border-radius: 5px;
+    cursor: pointer;
+    font: 600 10px "Orbitron", sans-serif;
+}
+
+.admin-logout:hover,
+.admin-refresh:hover {
+    background: #1b3760;
+}
+
+.admin-message {
+    margin: 20px 0;
+    color: #9aabc4;
+    font-size: 14px;
+}
+
+.admin-message.error {
+    color: #ff8792;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0 17px;
+}
+
+.admin-section-heading h2 {
+    margin-top: 6px;
+    font: 700 17px "Orbitron", sans-serif;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.admin-stat-card {
+    padding: 21px;
+    background: #101c30;
+    border: 1px solid rgba(117, 151, 205, .17);
+    border-radius: 8px;
+}
+
+.admin-stat-card span {
+    display: block;
+    color: #91a6c5;
+    font: 600 9px "Orbitron", sans-serif;
+    letter-spacing: 1px;
+}
+
+.admin-stat-card strong {
+    display: block;
+    margin: 13px 0 5px;
+    color: #438dff;
+    font: 800 30px "Orbitron", sans-serif;
+}
+
+.admin-stat-card small {
+    color: #8494ad;
+    font-size: 13px;
+}
+
+.admin-panel-section {
+    margin-top: 35px;
+}
+
+.admin-section-heading input {
+    width: 240px;
+    min-height: 40px;
+    padding: 0 12px;
+    color: white;
+    background: #101c30;
+    border: 1px solid rgba(117, 151, 205, .25);
+    border-radius: 5px;
+    outline: none;
+    font: 15px "Rajdhani", sans-serif;
+}
+
+.admin-section-heading input:focus {
+    border-color: #438dff;
+}
+
+.admin-table-wrap {
+    overflow-x: auto;
+    background: #101c30;
+    border: 1px solid rgba(117, 151, 205, .17);
+    border-radius: 8px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 15px 17px;
+    border-bottom: 1px solid rgba(117, 151, 205, .12);
+    white-space: nowrap;
+}
+
+.admin-table th {
+    color: #849bbc;
+    background: rgba(40, 124, 255, .06);
+    font: 600 9px "Orbitron", sans-serif;
+    letter-spacing: 1px;
+}
+
+.admin-table td {
+    color: #d8e4f5;
+    font-size: 15px;
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(40, 124, 255, .06);
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-role {
+    color: #75aaff;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.admin-role.admin {
+    color: #ff8792;
+}
+
+.admin-status {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 4px;
+    color: #55dca1;
+    background: rgba(85, 220, 161, .1);
+    font-size: 11px;
+}
+
+.admin-status.pending {
+    color: #ffca70;
+    background: rgba(255, 202, 112, .1);
+}
+
+.admin-table-message {
+    margin-top: 12px;
+    color: #8494ad;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-section-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-section-heading input {
+        width: 100%;
+    }
+
+    .admin-banner-mark {
+        opacity: .5;
+        right: 5px;
+    }
+}
+
+
+/* STUDENT PROFILE EDITOR */
+
+.admin-edit-button {
+    padding: 7px 13px;
+    color: #8bbaff;
+    background: rgba(40, 124, 255, .12);
+    border: 1px solid rgba(67, 141, 255, .35);
+    border-radius: 4px;
+    cursor: pointer;
+    font: 600 10px "Orbitron", sans-serif;
+}
+
+.admin-edit-button:hover {
+    background: rgba(40, 124, 255, .25);
+}
+
+.student-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.edit-section {
+    padding: 24px;
+    background: #101c30;
+    border: 1px solid rgba(117, 151, 205, .17);
+    border-radius: 8px;
+}
+
+.edit-section h2 {
+    margin: 7px 0 17px;
+    color: #f0f5ff;
+    font: 700 16px "Orbitron", sans-serif;
+}
+
+.edit-section p {
+    margin-bottom: 12px;
+    color: #8494ad;
+    font-size: 14px;
+}
+
+.edit-section label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #91a6c5;
+    font: 600 10px "Orbitron", sans-serif;
+}
+
+.edit-section input,
+.edit-section textarea {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: #0b1424;
+    border: 1px solid rgba(117, 151, 205, .25);
+    border-radius: 5px;
+    outline: none;
+    font: 15px "Rajdhani", sans-serif;
+}
+
+.edit-section input:focus,
+.edit-section textarea:focus {
+    border-color: #438dff;
+}
+
+.edit-section input:disabled {
+    color: #8494ad;
+    cursor: not-allowed;
+}
+
+.edit-section textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.admin-save-button {
+    min-height: 48px;
+    padding: 0 22px;
+    color: white;
+    background: linear-gradient(100deg, #287cff, #1554bb);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font: 700 11px "Orbitron", sans-serif;
+}
+
+.admin-save-button:hover {
+    filter: brightness(1.15);
+}
+
+.admin-save-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* GALLERY MODERATION */
+
+.gallery-admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.gallery-filter {
+    padding: 10px 18px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: #aaa;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gallery-filter:hover,
+.gallery-filter.active {
+    color: white;
+    background: #1765ff;
+    border-color: #1765ff;
+}
+
+.admin-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.admin-gallery-card {
+    overflow: hidden;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+}
+
+.admin-gallery-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #111827;
+}
+
+.admin-gallery-info {
+    padding: 15px;
+}
+
+.admin-gallery-info h3 {
+    margin: 0 0 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+}
+
+.admin-gallery-info p {
+    color: #9299aa;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.admin-gallery-status {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.admin-gallery-status.pending {
+    color: #f0b84b;
+}
+
+.admin-gallery-status.approved {
+    color: #37d68a;
+}
+
+.admin-gallery-status.rejected {
+    color: #ff6262;
+}
+
+.admin-gallery-actions {
+    display: flex;
+    gap: 8px;
+    padding: 0 15px 15px;
+}
+
+.admin-gallery-actions button {
+    flex: 1;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.gallery-approve-button {
+    background: #168b58;
+}
+
+.gallery-reject-button {
+    background: #bd3545;
+}
+
+.admin-gallery-actions button:hover {
+    filter: brightness(1.2);
+}
+
+
+/* TIER LIST ADMIN CONTROLS */
+
+.tier-admin-search {
+    margin: 18px 0;
+}
+
+.tier-admin-search input {
+    width: 100%;
+    max-width: 350px;
+    min-height: 42px;
+    padding: 0 13px;
+    color: white;
+    background: #101c30;
+    border: 1px solid rgba(117, 151, 205, .25);
+    border-radius: 5px;
+    outline: none;
+    font: 15px "Rajdhani", sans-serif;
+}
+
+.tier-admin-search input:focus {
+    border-color: #438dff;
+}
+
+.tier-admin-points {
+    color: #438dff !important;
+    font-weight: 700;
+}
+
+.tier-points-input {
+    width: 85px;
+    padding: 9px;
+    color: white;
+    background: #0b1424;
+    border: 1px solid rgba(117, 151, 205, .25);
+    border-radius: 5px;
+    outline: none;
+    font: 600 15px "Rajdhani", sans-serif;
+}
+
+.tier-points-input:focus {
+    border-color: #438dff;
+}
+
+.tier-admin-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.tier-admin-actions button {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font: 700 9px "Orbitron", sans-serif;
+    white-space: nowrap;
+}
+
+.tier-add-button {
+    background: #168b58;
+}
+
+.tier-remove-button {
+    background: #bd3545;
+}
+
+.tier-admin-actions button:hover {
+    filter: brightness(1.2);
+}
+
+@media (max-width: 750px) {
+    .tier-admin-table {
+        min-width: 750px;
+    }
+}
+
+
+/* ADMIN ASSETS MANAGEMENT */
+
+.asset-upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 550px;
+    margin: 25px 0 35px;
+    padding: 22px;
+    background: #101c30;
+    border: 1px solid rgba(117, 151, 205, .18);
+    border-radius: 8px;
+}
+
+.asset-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.asset-form-group label {
+    color: #438dff;
+    font: 700 10px "Orbitron", sans-serif;
+}
+
+.asset-form-group input {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: #0b1424;
+    border: 1px solid rgba(117, 151, 205, .25);
+    border-radius: 5px;
+    font: 600 14px "Rajdhani", sans-serif;
+}
+
+.asset-form-group input:focus {
+    outline: none;
+    border-color: #438dff;
+}
+
+.asset-form-group small {
+    color: #8299b9;
+    font: 500 12px "Rajdhani", sans-serif;
+}
+
+.asset-upload-button {
+    padding: 13px;
+    color: white;
+    background: #1763bd;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font: 700 11px "Orbitron", sans-serif;
+}
+
+.asset-upload-button:hover {
+    background: #287fe5;
+}
+
+.asset-delete-button {
+    padding: 9px 12px;
+    color: white;
+    background: #bd3545;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font: 700 9px "Orbitron", sans-serif;
+}
+
+.asset-delete-button:hover {
+    background: #e04455;
+}
+
+.asset-list-heading {
+    margin-top: 30px;
+}
+
+
+/* =================================
+   ADMIN LEARNING MANAGER
+================================= */
+
+#adminLearningSection {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+#adminLearningSection .admin-panel {
+    background: rgba(13, 23, 42, 0.85);
+    border: 1px solid rgba(0, 174, 255, 0.18);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+#adminLearningSection .admin-panel h3 {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+#adminLearningSection .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+#adminLearningSection .form-group label {
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#adminLearningSection .form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    background: #080f1d;
+    border: 1px solid rgba(0, 174, 255, 0.25);
+    border-radius: 7px;
+    color: #ffffff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    outline: none;
+}
+
+#adminLearningSection .form-group input:focus {
+    border-color: #00c8ff;
+    box-shadow: 0 0 10px rgba(0, 200, 255, 0.12);
+}
+
+#adminLearningSection .admin-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#adminLearningSection .admin-button {
+    padding: 12px 20px;
+    background: #007fa8;
+    border: 1px solid #00c8ff;
+    border-radius: 6px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#adminLearningSection .admin-button:hover {
+    background: #00a6d6;
+    box-shadow: 0 0 12px rgba(0, 200, 255, 0.3);
+}
+
+#adminLearningSection .admin-button.secondary {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+#adminLearningSection #adminLearningMessage {
+    margin-top: 15px;
+    color: #00c8ff;
+    font-size: 14px;
+}
+
+#adminLearningList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.admin-learning-card {
+    background: #080f1d;
+    border: 1px solid rgba(0, 174, 255, 0.18);
+    border-radius: 9px;
+    padding: 17px;
+}
+
+.admin-learning-card h4 {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.admin-learning-card p {
+    color: #aab9ce;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.admin-learning-card .admin-learning-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.admin-learning-card .admin-learning-actions button {
+    flex: 1;
+}
+
+@media (max-width: 600px) {
+    #adminLearningSection .admin-panel {
+        padding: 17px;
+    }
+
+    #adminLearningSection .admin-actions {
+        flex-direction: column;
+    }
+
+    #adminLearningSection .admin-button {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   WEBSITE IDEAS ADMIN MANAGEMENT
+========================================== */
+
+.idea-admin-filter {
+    padding: 10px 18px;
+    border: 1px solid rgba(0, 195, 255, 0.2);
+    background: rgba(0, 195, 255, 0.04);
+    color: #91a9bd;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.idea-admin-filter:hover {
+    border-color: #00c3ff;
+    color: #00c3ff;
+}
+
+.idea-admin-filter.active {
+    background: rgba(0, 195, 255, 0.13);
+    border-color: #00c3ff;
+    color: #00c3ff;
+    box-shadow: 0 0 12px rgba(0, 195, 255, 0.12);
+}
+
+.idea-admin-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.idea-admin-status.pending {
+    color: #ffbd4a;
+    background: rgba(255, 189, 74, 0.1);
+    border: 1px solid rgba(255, 189, 74, 0.25);
+}
+
+.idea-admin-status.accepted {
+    color: #35e69a;
+    background: rgba(53, 230, 154, 0.1);
+    border: 1px solid rgba(53, 230, 154, 0.25);
+}
+
+.idea-admin-status.rejected {
+    color: #ff6575;
+    background: rgba(255, 101, 117, 0.1);
+    border: 1px solid rgba(255, 101, 117, 0.25);
+}
+
+.idea-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 180px;
+}
+
+.idea-admin-actions button {
+    padding: 7px 9px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+#adminWebsiteIdeas td {
+    vertical-align: middle;
+}
+
+#adminWebsiteIdeas td:nth-child(3),
+#adminWebsiteIdeas td:nth-child(4) {
+    min-width: 160px;
+    max-width: 280px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#adminWebsiteIdeas td:nth-child(4) {
+    color: #91a9bd;
+    line-height: 1.5;
+}
+
+#adminWebsiteIdeas tr:hover {
+    background: rgba(0, 195, 255, 0.025);
+}
+
+/* Mobile layout */
+@media (max-width: 750px) {
+    .idea-admin-actions {
+        min-width: 150px;
+    }
+
+    .idea-admin-filter {
+        padding: 9px 11px;
+        font-size: 9px;
+    }
+}

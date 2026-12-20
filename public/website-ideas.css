@@ -1,0 +1,241 @@
+
+.ideas-page {
+    padding: 30px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.ideas-banner {
+    min-height: 230px;
+    padding: 40px;
+    background: linear-gradient(120deg, #101d36, #102b4a, #10203b);
+    border: 1px solid rgba(55, 145, 255, 0.25);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.ideas-tag,
+.section-subtitle {
+    color: #42a5ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ideas-banner h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(25px, 4vw, 42px);
+    margin: 15px 0;
+}
+
+.ideas-banner p {
+    color: #aabbd0;
+    font-size: 17px;
+    max-width: 600px;
+}
+
+.ideas-banner-icon {
+    font-size: 100px;
+    color: #328dff;
+    opacity: 0.65;
+}
+
+.ideas-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.idea-form-panel,
+.my-ideas-panel {
+    background: #101722;
+    border: 1px solid #202f40;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    margin-top: 8px;
+}
+
+.heading-icon {
+    color: #42a5ff;
+    font-size: 30px;
+}
+
+.idea-form-panel label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #9db0c5;
+    margin: 20px 0 9px;
+}
+
+.idea-form-panel input,
+.idea-form-panel textarea {
+    width: 100%;
+    background: #0a111b;
+    border: 1px solid #26394e;
+    border-radius: 8px;
+    padding: 13px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    outline: none;
+    resize: vertical;
+}
+
+.idea-form-panel input:focus,
+.idea-form-panel textarea:focus {
+    border-color: #328dff;
+}
+
+.idea-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.idea-form-footer span {
+    color: #72859a;
+    font-size: 11px;
+}
+
+.idea-form-footer button {
+    background: #1675d1;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.idea-form-footer button:hover {
+    background: #2994ff;
+}
+
+#ideaFormMessage,
+#ideasMessage {
+    color: #91a7bd;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.my-ideas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.my-idea-card {
+    background: #0b131e;
+    border: 1px solid #263648;
+    border-left: 3px solid #328dff;
+    border-radius: 9px;
+    padding: 17px;
+}
+
+.my-idea-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.my-idea-card p {
+    color: #a3b3c5;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.idea-status {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: rgba(255, 174, 60, 0.12);
+    color: #ffbd62;
+}
+
+.idea-status.accepted {
+    background: rgba(50, 200, 130, 0.12);
+    color: #48d99a;
+}
+
+.idea-status.rejected {
+    background: rgba(255, 75, 85, 0.12);
+    color: #ff777f;
+}
+
+.refresh-ideas {
+    background: #18283a;
+    border: 1px solid #30445a;
+    color: #65b5ff;
+    border-radius: 7px;
+    padding: 8px 13px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 950px) {
+    .ideas-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 750px) {
+    .ideas-page {
+        padding: 18px;
+    }
+
+    .ideas-banner {
+        padding: 25px;
+    }
+
+    .ideas-banner-icon {
+        display: none;
+    }
+
+    .idea-form-panel,
+    .my-ideas-panel {
+        padding: 18px;
+    }
+
+    .idea-form-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.idea-date {
+    display: block;
+    margin-top: 10px;
+    color: #71869b;
+    font-size: 12px;
+}
+
+#submitIdeaButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

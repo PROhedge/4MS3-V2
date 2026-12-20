@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Ideas | 4MS3 V2</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="website-ideas.css">
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <h2>4MS3 <span>V2</span></h2>
+            <p>CLASS NETWORK</p>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </a>
+            <a href="crew.html" class="nav-link">
+                <span class="nav-icon">♟</span>
+                <span>Crew</span>
+            </a>
+            <a href="gallery.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Gallery</span>
+            </a>
+            <a href="tier-list.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Tier List</span>
+            </a>
+            <a href="assets.html" class="nav-link">
+                <span class="nav-icon">⇩</span>
+                <span>Assets</span>
+            </a>
+            <a href="achievements.html" class="nav-link">
+                <span class="nav-icon">★</span>
+                <span>Achievements</span>
+            </a>
+            <a href="learning.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Learning</span>
+            </a>
+            <a href="website-ideas.html" class="nav-link active">
+                <span class="nav-icon">✉</span>
+                <span>Website Ideas</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-button" id="menuButton">☰</button>
+            <div class="topbar-title">WEBSITE IDEAS</div>
+        </header>
+
+        <section class="ideas-page">
+
+            <div class="ideas-banner">
+                <div class="ideas-banner-content">
+                    <span class="ideas-tag">COMMUNITY DEVELOPMENT</span>
+                    <h1>YOUR IDEAS MATTER</h1>
+                    <p>
+                        Have an idea to improve 4MS3 V2?
+                        Share it with us and help shape the future of our website.
+                    </p>
+                </div>
+                <div class="ideas-banner-icon">✉</div>
+            </div>
+
+            <div class="ideas-layout">
+
+                <section class="idea-form-panel">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-subtitle">CONTRIBUTE</span>
+                            <h2>SUBMIT AN IDEA</h2>
+                        </div>
+                        <span class="heading-icon">＋</span>
+                    </div>
+
+                    <form id="ideaForm">
+                        <label for="ideaTitle">IDEA TITLE</label>
+                        <input
+                            type="text"
+                            id="ideaTitle"
+                            maxlength="100"
+                            placeholder="Give your idea a name..."
+                            required
+                        >
+
+                        <label for="ideaDescription">DESCRIPTION</label>
+                        <textarea
+                            id="ideaDescription"
+                            maxlength="1000"
+                            rows="6"
+                            placeholder="Explain your idea..."
+                            required
+                        ></textarea>
+
+                        <div class="idea-form-footer">
+                            <span>MAX 1000 CHARACTERS</span>
+                            <button type="submit" id="submitIdeaButton">
+                                SUBMIT IDEA →
+                            </button>
+                        </div>
+
+                        <p id="ideaFormMessage"></p>
+                    </form>
+                </section>
+
+                <section class="my-ideas-panel">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-subtitle">YOUR CONTRIBUTIONS</span>
+                            <h2>MY IDEAS</h2>
+                        </div>
+
+                        <button id="refreshIdeasButton" class="refresh-ideas">
+                            ↻
+                        </button>
+                    </div>
+
+                    <p id="ideasMessage">Loading your ideas...</p>
+                    <div id="myIdeasList" class="my-ideas-list"></div>
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="website-ideas.js"></script>
+</body>
+</html>

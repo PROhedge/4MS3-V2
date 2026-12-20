@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4MS3 V2 | Activate Account</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+    <main class="auth-card auth-card-wide">
+        <a href="login.html" class="auth-brand">
+            <span class="auth-logo">4</span>
+            <span>4MS3 <b>V2</b><small>CLASS NETWORK</small></span>
+        </a>
+
+        <div class="auth-heading">
+            <span class="section-tag">FIRST-TIME SETUP</span>
+            <h1>ACTIVATE <span>ACCOUNT</span></h1>
+            <p>Register your member account and create your password.</p>
+        </div>
+
+        <form id="activateForm" class="auth-form">
+            <label for="activateName">FULL NAME</label>
+            <input id="activateName" type="text" maxlength="100" required placeholder="Your registered full name" autocomplete="name">
+
+            <label for="activateNumber">MEMBER NUMBER</label>
+            <input id="activateNumber" type="number" min="1" required placeholder="Example: 15">
+
+            <label for="activationCode">PRIVATE ACTIVATION CODE</label>
+            <input id="activationCode" type="text" required autocomplete="off" placeholder="Enter your personal code">
+
+            <label for="newPassword">CREATE PASSWORD</label>
+            <input id="newPassword" type="password" minlength="10" maxlength="128" required autocomplete="new-password" placeholder="At least 10 characters">
+
+            <label for="confirmPassword">CONFIRM PASSWORD</label>
+            <input id="confirmPassword" type="password" minlength="10" maxlength="128" required autocomplete="new-password" placeholder="Enter it again">
+
+            <button class="primary-button auth-submit" type="submit">
+                ACTIVATE ACCOUNT <span>→</span>
+            </button>
+
+            <p id="activateMessage" class="auth-message" role="status"></p>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already activated?</p>
+            <a href="login.html">BACK TO LOGIN →</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

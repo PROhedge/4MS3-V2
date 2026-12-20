@@ -1,0 +1,362 @@
+
+// MOBILE MENU
+const menuButton = document.getElementById("menuButton");
+const sidebar = document.getElementById("sidebar");
+
+if (menuButton && sidebar) {
+    menuButton.addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (event) => {
+        if (
+            window.innerWidth <= 750 &&
+            !sidebar.contains(event.target) &&
+            !menuButton.contains(event.target)
+        ) {
+            sidebar.classList.remove("open");
+        }
+    });
+}
+
+// CREW PAGE
+const crewGrid = document.getElementById("crewGrid");
+
+if (crewGrid) {
+    const searchInput = document.getElementById("crewSearch");
+    const genderFilter = document.getElementById("genderFilter");
+    const crewCount = document.getElementById("crewCount");
+    const crewMessage = document.getElementById("crewMessage");
+
+    let allMembers = [];
+
+    function displayCrew() {
+        const search = searchInput.value.trim().toLowerCase();
+        const gender = genderFilter.value;
+
+        const filtered = allMembers.filter(member => {
+            const matchesSearch =
+                member.full_name.toLowerCase().includes(search) ||
+                String(member.id).includes(search);
+
+            const matchesGender =
+                gender === "all" || member.gender === gender;
+
+            return matchesSearch && matchesGender;
+        });
+
+        crewGrid.replaceChildren();
+        crewCount.textContent = filtered.length;
+
+        if (filtered.length === 0) {
+            crewMessage.textContent = "No members found.";
+            return;
+        }
+
+        crewMessage.textContent =
+            `Showing ${filtered.length} of ${allMembers.length} members.`;
+
+        filtered.forEach(member => {
+            const card = document.createElement("article");
+            card.className =
+                `member-card ${member.gender === "girl" ? "girl" : "boy"}`;
+
+            card.tabIndex = 0;
+card.setAttribute("role", "link");
+card.setAttribute(
+    "aria-label",
+    `Open profile for ${member.full_name || "member " + member.id}`
+);
+
+card.addEventListener("click", () => {
+    window.location.href = `profile.html?id=${member.id}`;
+});
+
+card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        window.location.href = `profile.html?id=${member.id}`;
+    }
+});
+
+            const number = document.createElement("span");
+            number.className = "member-number";
+            number.textContent = `MEMBER #${member.id}`;
+
+            const avatar = document.createElement("div");
+            avatar.className = "member-avatar";
+
+            const name = member.full_name.trim();
+            avatar.textContent = name
+                ? name.split(/\s+/).map(part => part[0]).join("").slice(0, 2).toUpperCase()
+                : "?";
+
+            const memberName = document.createElement("h3");
+            memberName.className = "member-name";
+            memberName.textContent = name || "Name to be added";
+
+            const role = document.createElement("p");
+            role.className = "member-role";
+            role.textContent = member.gender === "girl" ? "Crew member" : "Crew member";
+
+            card.append(number, avatar, memberName, role);
+            crewGrid.appendChild(card);
+        });
+    }
+
+    async function loadCrew() {
+        try {
+            const response = await fetch("/api/crew");
+
+            if (!response.ok) {
+                throw new Error("Could not load crew.");
+            }
+
+            const data = await response.json();
+            allMembers = data.members;
+
+            displayCrew();
+        } catch (error) {
+            console.error(error);
+            crewMessage.textContent =
+                "Unable to load the crew. Please refresh the page.";
+        }
+    }
+
+    searchInput.addEventListener("input", displayCrew);
+    genderFilter.addEventListener("change", displayCrew);
+
+    loadCrew();
+}
+
+
+// INDIVIDUAL MEMBER PROFILE
+const profileContent = document.getElementById("profileContent");
+
+if (profileContent) {
+    const profileMessage = document.getElementById("profileMessage");
+    const params = new URLSearchParams(window.location.search);
+    const memberId = params.get("id");
+
+    async function loadProfile() {
+        if (!memberId || !/^\d+$/.test(memberId)) {
+            profileMessage.textContent = "Invalid member number.";
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/crew/${memberId}`);
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Could not load profile.");
+            }
+
+            const member = data.member;
+            const fullName = member.full_name.trim();
+
+            document.title = `4MS3 V2 | ${fullName || "Member Profile"}`;
+
+            document.getElementById("profileName").textContent =
+                fullName || "Name to be added";
+
+            document.getElementById("profileNumber").textContent =
+                `MEMBER #${member.id}`;
+
+            document.getElementById("infoNumber").textContent =
+                member.id;
+
+            document.getElementById("profileAvatar").textContent =
+                fullName
+                    ? fullName.split(/\s+/).map(part => part[0]).join("").slice(0, 2).toUpperCase()
+                    : "?";
+
+            const achievementList =
+                document.getElementById("achievementList");
+
+            achievementList.replaceChildren();
+
+            if (
+                Array.isArray(member.achievements) &&
+                member.achievements.length > 0
+            ) {
+                member.achievements.forEach(item => {
+                    const element = document.createElement("div");
+                    element.className = "profile-data-item";
+                    element.textContent =
+                        typeof item === "string"
+                            ? item
+                            : item.title || "Achievement";
+
+                    achievementList.appendChild(element);
+                });
+            } else {
+                achievementList.textContent =
+                    "No achievements have been added yet.";
+                achievementList.className = "profile-empty";
+            }
+
+            const statsList = document.getElementById("statsList");
+            statsList.replaceChildren();
+
+            const stats = member.stats || {};
+            const statEntries = Object.entries(stats);
+
+            if (statEntries.length > 0) {
+                statEntries.forEach(([key, value]) => {
+                    const element = document.createElement("div");
+                    element.className = "profile-data-item";
+                    element.textContent =
+                        `${key.replace(/_/g, " ")}: ${String(value)}`;
+
+                    statsList.appendChild(element);
+                });
+            } else {
+                statsList.textContent =
+                    "No statistics have been added yet.";
+                statsList.className = "profile-empty";
+            }
+
+            profileMessage.hidden = true;
+            profileContent.hidden = false;
+
+        } catch (error) {
+            console.error(error);
+            profileMessage.textContent = error.message;
+        }
+    }
+
+    loadProfile();
+}
+
+
+// AUTHENTICATION PAGES
+const currentPage = window.location.pathname.split("/").pop();
+
+const isAuthPage = ["login.html", "activate.html"].includes(currentPage);
+
+// Check whether the visitor already has an account session.
+async function checkExistingSession() {
+    if (isAuthPage) {
+        try {
+            const response = await fetch("/api/me");
+
+            if (response.ok) {
+                window.location.replace("index.html");
+            }
+        } catch (error) {
+            console.error("Session check failed:", error);
+        }
+
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/me");
+
+        if (!response.ok) {
+            window.location.replace("login.html");
+        }
+    } catch (error) {
+        console.error("Session check failed:", error);
+        window.location.replace("login.html");
+    }
+}
+
+checkExistingSession();
+
+// LOGIN FORM
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const message = document.getElementById("loginMessage");
+        const button = loginForm.querySelector("button");
+
+        message.textContent = "";
+        message.className = "auth-message";
+        button.disabled = true;
+
+        try {
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    memberNumber: document.getElementById("memberNumber").value,
+                    password: document.getElementById("password").value
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Login failed.");
+            }
+
+            message.textContent = "Login successful! Redirecting...";
+            message.classList.add("success");
+
+            window.location.replace("index.html");
+
+        } catch (error) {
+            message.textContent = error.message;
+            button.disabled = false;
+        }
+    });
+}
+
+// FIRST-TIME ACCOUNT ACTIVATION
+const activateForm = document.getElementById("activateForm");
+
+if (activateForm) {
+    activateForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const message = document.getElementById("activateMessage");
+        const button = activateForm.querySelector("button");
+
+        const password = document.getElementById("newPassword").value;
+        const confirmation = document.getElementById("confirmPassword").value;
+
+        message.textContent = "";
+        message.className = "auth-message";
+
+        if (password !== confirmation) {
+            message.textContent = "Your passwords do not match.";
+            return;
+        }
+
+        button.disabled = true;
+
+        try {
+            const response = await fetch("/api/auth/activate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    fullName: document.getElementById("activateName").value.trim(),
+                    memberNumber: document.getElementById("activateNumber").value,
+                    activationCode: document.getElementById("activationCode").value.trim(),
+                    password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Account activation failed.");
+            }
+
+            message.textContent = "Account activated! Opening your dashboard...";
+            message.classList.add("success");
+
+            window.location.replace("index.html");
+
+        } catch (error) {
+            message.textContent = error.message;
+            button.disabled = false;
+        }
+    });
+}
+

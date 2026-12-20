@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4MS3 V2 | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+    <main class="auth-card">
+        <a href="login.html" class="auth-brand">
+            <span class="auth-logo">4</span>
+            <span>4MS3 <b>V2</b><small>CLASS NETWORK</small></span>
+        </a>
+
+        <div class="auth-heading">
+            <span class="section-tag">MEMBER ACCESS</span>
+            <h1>WELCOME <span>BACK</span></h1>
+            <p>Sign in to access your class network.</p>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+            <label for="memberNumber">MEMBER NUMBER</label>
+            <input id="memberNumber" type="number" min="1" required placeholder="Example: 15">
+
+            <label for="password">PASSWORD</label>
+            <input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+
+            <button class="primary-button auth-submit" type="submit">
+                LOGIN TO 4MS3 <span>→</span>
+            </button>
+
+            <p id="loginMessage" class="auth-message" role="status"></p>
+        </form>
+
+        <div class="auth-footer">
+            <p>First time here?</p>
+            <a href="activate.html">ACTIVATE YOUR ACCOUNT →</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

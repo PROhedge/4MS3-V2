@@ -1,0 +1,210 @@
+
+/* TIER LIST PAGE */
+
+/* TIER LIST BANNER */
+
+.tier-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 38px;
+    margin-bottom: 35px;
+    border: 1px solid rgba(40, 110, 255, 0.25);
+    border-radius: 14px;
+    background: linear-gradient(120deg, #101d39, #101522 70%);
+}
+
+.tier-banner h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 4vw, 38px);
+    margin: 12px 0;
+}
+
+.tier-banner p {
+    color: #aab5ca;
+}
+
+.tier-banner-icon {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(45px, 6vw, 80px);
+    font-weight: 800;
+    color: rgba(65, 125, 255, 0.2);
+}
+
+/* LEADERBOARD SECTION */
+
+.tier-section {
+    margin-bottom: 40px;
+}
+
+.tier-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tier-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    margin-top: 8px;
+}
+
+.tier-refresh {
+    padding: 11px 18px;
+    border: 1px solid rgba(40, 110, 255, 0.35);
+    border-radius: 7px;
+    background: #111d35;
+    color: #4385ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tier-refresh:hover {
+    background: #2168ef;
+    color: white;
+}
+
+.tier-message {
+    color: #8995aa;
+    margin: 15px 0;
+    font-size: 12px;
+}
+
+/* RANKING CARDS */
+
+.tier-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tier-member-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 22px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 11px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.tier-member-card:hover {
+    transform: translateX(4px);
+    border-color: rgba(55,120,255,0.5);
+}
+
+.tier-rank {
+    min-width: 55px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #8298b5;
+}
+
+.tier-member-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.tier-member-details h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.tier-member-details p {
+    color: #8995aa;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.tier-points {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.tier-points strong {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    color: #4385ff;
+}
+
+.tier-points span {
+    font-size: 10px;
+    color: #8995aa;
+    letter-spacing: 1px;
+}
+
+/* TOP THREE */
+
+.rank-first {
+    border-color: rgba(255, 204, 75, 0.55);
+    background: linear-gradient(100deg, rgba(255, 204, 75, 0.09), rgba(255,255,255,0.025));
+}
+
+.rank-first .tier-rank,
+.rank-first .tier-points strong {
+    color: #ffd45c;
+}
+
+.rank-second {
+    border-color: rgba(190, 205, 225, 0.4);
+}
+
+.rank-second .tier-rank {
+    color: #c2d1e2;
+}
+
+.rank-third {
+    border-color: rgba(205, 130, 85, 0.4);
+}
+
+.rank-third .tier-rank {
+    color: #e6a078;
+}
+
+/* FOOTER */
+
+.tier-footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    color: #60748e;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .tier-banner {
+        padding: 25px;
+    }
+
+    .tier-banner-icon {
+        display: none;
+    }
+
+    .tier-member-card {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .tier-rank {
+        min-width: 42px;
+        font-size: 17px;
+    }
+
+    .tier-points strong {
+        font-size: 18px;
+    }
+}

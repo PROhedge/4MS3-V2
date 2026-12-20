@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4MS3 V2 | Edit Student</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">4</div>
+            <div><h2>4MS3 <span>V2</span></h2><small>CLASS NETWORK</small></div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+        <nav class="navigation">
+            <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>Home</span></a>
+            <a href="crew.html" class="nav-link"><span class="nav-icon">♟</span><span>Crew</span></a>
+            <a href="gallery.html" class="nav-link"><span class="nav-icon">▧</span><span>Gallery</span></a>
+            <a href="tier-list.html" class="nav-link"><span class="nav-icon">▤</span><span>Tier List</span></a>
+            <a href="assets.html" class="nav-link"><span class="nav-icon">⇩</span><span>Assets</span></a>
+            <a href="achievements.html" class="nav-link"><span class="nav-icon">★</span><span>Achievements</span></a>
+            <a href="learning.html" class="nav-link"><span class="nav-icon">▣</span><span>Learning</span></a>
+            <a href="feedback.html" class="nav-link"><span class="nav-icon">✉</span><span>Website Ideas</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status"><span class="status-dot"></span>SYSTEM ONLINE</div>
+            <p>4MS3 V2 · ADMIN</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+            <div class="breadcrumb">4MS3 <span>/</span> <a href="admin.html">Admin</a> <span>/</span> Edit Student</div>
+            <div class="topbar-right">
+                <div class="admin-indicator">ADMIN</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <a href="admin.html" class="back-link">← BACK TO ADMIN PANEL</a>
+
+            <section class="admin-banner">
+                <div>
+                    <span class="section-tag">ACCOUNT MANAGEMENT</span>
+                    <h1>EDIT <span>STUDENT</span></h1>
+                    <p>Manage this member's public profile.</p>
+                </div>
+                <div class="admin-banner-mark">4MS3</div>
+            </section>
+
+            <p id="editMessage" class="admin-message">Loading student...</p>
+
+            <form id="studentEditForm" class="student-edit-form" hidden>
+                <div class="edit-section">
+                    <span class="section-tag">IDENTITY</span>
+                    <h2>STUDENT INFORMATION</h2>
+
+                    <label for="editMemberNumber">MEMBER NUMBER</label>
+                    <input id="editMemberNumber" type="text" disabled>
+
+                    <label for="editFullName">FULL NAME</label>
+                    <input id="editFullName" type="text" maxlength="100" required>
+                </div>
+
+                <div class="edit-section">
+                    <span class="section-tag">MILESTONES</span>
+                    <h2>ACHIEVEMENTS</h2>
+                    <p>Enter one achievement per line.</p>
+                    <textarea id="editAchievements" rows="6" placeholder="Example: First class website contributor"></textarea>
+                </div>
+
+                <div class="edit-section">
+                    <span class="section-tag">ACTIVITY</span>
+                    <h2>STATISTICS</h2>
+                    <p>Enter one statistic per line, using this format: Name: Value</p>
+                    <textarea id="editStats" rows="6" placeholder="Example: Points: 120&#10;Gallery uploads: 5"></textarea>
+                </div>
+
+                <button class="admin-save-button" type="submit">SAVE CHANGES</button>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+<script src="admin-member.js"></script>
+</body>
+</html>

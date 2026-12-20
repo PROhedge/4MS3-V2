@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4MS3 V2 | Gallery</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gallery.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">4</div>
+            <div>
+                <h2>4MS3 <span>V2</span></h2>
+                <small>CLASS NETWORK</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>Home</span></a>
+            <a href="crew.html" class="nav-link"><span class="nav-icon">♟</span><span>Crew</span></a>
+            <a href="gallery.html" class="nav-link active"><span class="nav-icon">▧</span><span>Gallery</span></a>
+            <a href="tier-list.html" class="nav-link"><span class="nav-icon">▤</span><span>Tier List</span></a>
+            <a href="assets.html" class="nav-link"><span class="nav-icon">⇩</span><span>Assets</span></a>
+            <a href="achievements.html" class="nav-link"><span class="nav-icon">★</span><span>Achievements</span></a>
+            <a href="learning.html" class="nav-link"><span class="nav-icon">▣</span><span>Learning</span></a>
+            <a href="feedback.html" class="nav-link"><span class="nav-icon">✉</span><span>Website Ideas</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>SYSTEM ONLINE
+            </div>
+            <p>4MS3 V2 · GALLERY</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+            <div class="breadcrumb">4MS3 <span>/</span> Gallery</div>
+
+            <div class="topbar-right">
+                <button id="logoutButton" class="admin-logout">LOG OUT</button>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <section class="gallery-banner">
+                <div>
+                    <span class="section-tag">CLASS MEMORIES</span>
+                    <h1>THE <span>GALLERY</span></h1>
+                    <p>A collection of moments shared by the 4MS3 crew.</p>
+                </div>
+                <div class="gallery-banner-mark">4MS3</div>
+            </section>
+
+            <section class="gallery-upload-section">
+                <div class="gallery-heading">
+                    <div>
+                        <span class="section-tag">SHARE WITH THE CREW</span>
+                        <h2>UPLOAD AN IMAGE</h2>
+                    </div>
+                </div>
+
+                <form id="galleryUploadForm" class="gallery-upload-form">
+                    <label for="galleryImage">Choose an image</label>
+
+                    <input
+                        type="file"
+                        id="galleryImage"
+                        name="image"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                    >
+
+                    <div id="galleryPreviewContainer" hidden>
+                        <img id="galleryPreview" alt="Selected image preview">
+                    </div>
+
+                    <button type="submit" id="galleryUploadButton">
+                        SUBMIT IMAGE
+                    </button>
+
+                    <p class="gallery-upload-note">
+                        JPG, PNG or WEBP · Maximum size: 5 MB.
+                        All submissions require admin approval.
+                    </p>
+
+                    <p id="galleryUploadMessage" role="status"></p>
+                </form>
+            </section>
+
+            <section class="gallery-wall-section">
+                <div class="gallery-heading">
+                    <div>
+                        <span class="section-tag">APPROVED SUBMISSIONS</span>
+                        <h2>CLASS GALLERY</h2>
+                    </div>
+
+                    <button id="refreshGalleryButton" class="admin-refresh">
+                        ↻ REFRESH
+                    </button>
+                </div>
+
+                <p id="galleryMessage">Loading Gallery...</p>
+                <div id="galleryGrid" class="gallery-grid"></div>
+            </section>
+
+            <section class="gallery-my-section">
+                <div class="gallery-heading">
+                    <div>
+                        <span class="section-tag">YOUR UPLOAD HISTORY</span>
+                        <h2>MY SUBMISSIONS</h2>
+                    </div>
+                </div>
+
+                <div id="myGallerySubmissions" class="my-gallery-list">
+                    Loading your submissions...
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

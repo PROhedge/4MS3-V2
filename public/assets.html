@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4MS3 V2 | Assets</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="assets.js" defer></script>
+</head>
+
+<body>
+    
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <h2>4MS3 <span>V2</span></h2>
+            <p>CLASS COMMUNITY</p>
+        </div>
+
+        <div class="navigation">
+
+            <span class="nav-label">MAIN MENU</span>
+
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <a href="crew.html" class="nav-link">
+                <span class="nav-icon">♟</span>
+                <span>Crew</span>
+            </a>
+
+            <a href="gallery.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Gallery</span>
+            </a>
+
+            <a href="tier-list.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Tier List</span>
+            </a>
+
+            <a href="assets.html" class="nav-link active">
+                <span class="nav-icon">⇩</span>
+                <span>Assets</span>
+            </a>
+
+            <a href="achievements.html" class="nav-link">
+                <span class="nav-icon">★</span>
+                <span>Achievements</span>
+            </a>
+
+            <a href="learning.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Learning</span>
+            </a>
+
+            <a href="feedback.html" class="nav-link">
+                <span class="nav-icon">✉</span>
+                <span>Website Ideas</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+
+
+        <header class="topbar">
+
+            <button class="menu-button" id="mobileMenuButton" type="button">
+    ☰
+</button>
+            <div>
+                <span class="topbar-tag">4MS3 V2 / RESOURCES</span>
+                <h1>ASSETS</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="topbar-status">CREW ACCESS</span>
+            </div>
+        </header>
+
+
+        <section class="page-content">
+
+            <div class="assets-banner">
+                <div>
+                    <span class="section-tag">RESOURCE DATABASE</span>
+                    <h2>4MS3 ASSET LIBRARY</h2>
+
+                    <p>
+                        Download files, resources and materials shared
+                        with the 4MS3 community.
+                    </p>
+                </div>
+
+                <div class="assets-banner-icon">⇩</div>
+            </div>
+
+
+            <section class="assets-section">
+
+                <div class="assets-section-heading">
+                    <div>
+                        <span class="section-tag">AVAILABLE DOWNLOADS</span>
+                        <h2>RESOURCE COLLECTION</h2>
+                    </div>
+
+                    <button id="refreshAssetsButton" class="assets-refresh">
+                        ↻ REFRESH
+                    </button>
+                </div>
+
+
+                <div class="assets-toolbar">
+                    <input
+                        type="search"
+                        id="assetSearch"
+                        placeholder="Search assets..."
+                        aria-label="Search assets"
+                    >
+
+                    <span id="assetCount">LOADING ASSETS...</span>
+                </div>
+
+
+                <p id="assetsMessage" class="assets-message">
+                    Loading assets...
+                </p>
+
+
+                <div class="assets-grid" id="assetsGrid">
+                    <!-- Assets are loaded here by assets.js -->
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

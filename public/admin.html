@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4MS3 V2 | Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">4</div>
+            <div><h2>4MS3 <span>V2</span></h2><small>CLASS NETWORK</small></div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+        <nav class="navigation">
+            <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>Home</span></a>
+            <a href="crew.html" class="nav-link"><span class="nav-icon">♟</span><span>Crew</span></a>
+            <a href="gallery.html" class="nav-link"><span class="nav-icon">▧</span><span>Gallery</span></a>
+            <a href="tier-list.html" class="nav-link"><span class="nav-icon">▤</span><span>Tier List</span></a>
+            <a href="assets.html" class="nav-link"><span class="nav-icon">⇩</span><span>Assets</span></a>
+            <a href="achievements.html" class="nav-link"><span class="nav-icon">★</span><span>Achievements</span></a>
+            <a href="learning.html" class="nav-link"><span class="nav-icon">▣</span><span>Learning</span></a>
+            <a href="website-ideas.html" class="nav-link">
+    <span class="nav-icon">✉</span>
+    <span>Website Ideas</span>
+</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status"><span class="status-dot"></span>SYSTEM ONLINE</div>
+            <p>4MS3 V2 · ADMIN</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+            <div class="breadcrumb">4MS3 <span>/</span> Administration</div>
+            <div class="topbar-right">
+                <div class="admin-indicator">ADMIN</div>
+                <button id="logoutButton" class="admin-logout">LOG OUT</button>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <section class="admin-banner">
+                <div>
+                    <span class="section-tag">CONTROL CENTER</span>
+                    <h1>ADMIN <span>PANEL</span></h1>
+                    <p>Manage your class network from one place.</p>
+                </div>
+                <div class="admin-banner-mark">4MS3</div>
+            </section>
+
+            <div id="adminMessage" class="admin-message">Checking administrator access...</div>
+
+            <section id="adminContent" hidden>
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="section-tag">LIVE OVERVIEW</span>
+                        <h2>WEBSITE STATISTICS</h2>
+                    </div>
+                    <button class="admin-refresh" id="refreshButton">↻ REFRESH</button>
+                </div>
+
+                <div class="admin-stats">
+                    <article class="admin-stat-card">
+                        <span>TOTAL MEMBERS</span>
+                        <strong id="totalMembers">--</strong>
+                        <small>Registered in the class</small>
+                    </article>
+                    <article class="admin-stat-card">
+                        <span>ADMINISTRATORS</span>
+                        <strong id="totalAdmins">--</strong>
+                        <small>Accounts with admin access</small>
+                    </article>
+                    <article class="admin-stat-card">
+                        <span>APPROVED ACCOUNTS</span>
+                        <strong id="approvedMembers">--</strong>
+                        <small>Members approved to access</small>
+                    </article>
+                </div>
+
+                <section class="admin-panel-section">
+                    <div class="admin-section-heading">
+                        <div>
+                            <span class="section-tag">ACCOUNT MANAGEMENT</span>
+                            <h2>STUDENT DIRECTORY</h2>
+                        </div>
+                        <input
+                            type="search"
+                            id="adminSearch"
+                            placeholder="Search students..."
+                            aria-label="Search students"
+                        >
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>NUMBER</th>
+                                    <th>STUDENT NAME</th>
+                                    <th>ROLE</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminMembers">
+                                <tr><td colspan="5">Loading students...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="memberTableMessage" class="admin-table-message"></p>
+                </section>
+
+
+<!-- TIER LIST MANAGEMENT -->
+<section class="admin-panel-section">
+    <div class="admin-section-heading">
+        <div>
+            <span class="section-tag">RANKING MANAGEMENT</span>
+            <h2>TIER LIST CONTROL</h2>
+        </div>
+
+        <button class="admin-refresh" id="refreshTierListAdmin">
+            ↻ REFRESH
+        </button>
+    </div>
+
+    <p class="admin-table-message">
+        Add or remove points from any student. Changes are immediately saved.
+    </p>
+
+    <div class="tier-admin-search">
+        <input
+            type="search"
+            id="tierAdminSearch"
+            placeholder="Search students..."
+            aria-label="Search Tier List students"
+        >
+    </div>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table tier-admin-table">
+            <thead>
+                <tr>
+                    <th>NUMBER</th>
+                    <th>STUDENT</th>
+                    <th>CURRENT POINTS</th>
+                    <th>POINTS AMOUNT</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminTierList">
+                <tr>
+                    <td colspan="5">Loading Tier List...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p id="tierAdminMessage" class="admin-table-message"></p>
+</section>
+
+
+<!-- ASSETS MANAGEMENT -->
+<section class="admin-panel-section">
+
+    <div class="admin-section-heading">
+        <div>
+            <span class="section-tag">RESOURCE MANAGEMENT</span>
+            <h2>ASSETS CONTROL</h2>
+        </div>
+
+        <button class="admin-refresh" id="refreshAdminAssets">
+            ↻ REFRESH
+        </button>
+    </div>
+
+    <p class="admin-table-message">
+        Upload downloadable resources for all 4MS3 members.
+    </p>
+
+    <form id="assetUploadForm" class="asset-upload-form">
+
+        <div class="asset-form-group">
+            <label for="assetTitle">ASSET TITLE</label>
+            <input
+                type="text"
+                id="assetTitle"
+                maxlength="100"
+                placeholder="Example: Mathematics Revision"
+                required
+            >
+        </div>
+
+        <div class="asset-form-group">
+            <label for="assetFile">SELECT FILE</label>
+            <input
+                type="file"
+                id="assetFile"
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.zip,.docx,.xlsx,.pptx"
+                required
+            >
+            <small>Maximum file size: 20 MB</small>
+        </div>
+
+        <button type="submit" class="asset-upload-button">
+            ↑ UPLOAD ASSET
+        </button>
+
+        <p id="assetUploadMessage" class="admin-table-message"></p>
+
+    </form>
+
+    <div class="admin-section-heading asset-list-heading">
+        <h2>UPLOADED ASSETS</h2>
+    </div>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>TITLE</th>
+                    <th>FILE</th>
+                    <th>DATE</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminAssets">
+                <tr>
+                    <td colspan="5">Loading assets...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p id="adminAssetsMessage" class="admin-table-message"></p>
+
+</section>
+
+
+                <!-- GALLERY MODERATION -->
+                <section class="admin-panel-section">
+                    <div class="admin-section-heading">
+                        <div>
+                            <span class="section-tag">CONTENT MODERATION</span>
+                            <h2>GALLERY SUBMISSIONS</h2>
+                        </div>
+                        <button class="admin-refresh" id="refreshGalleryButton">
+                            ↻ REFRESH
+                        </button>
+                    </div>
+
+                    <div class="gallery-admin-filters">
+                        <button class="gallery-filter active" data-status="pending">
+                            PENDING
+                        </button>
+                        <button class="gallery-filter" data-status="approved">
+                            APPROVED
+                        </button>
+                        <button class="gallery-filter" data-status="rejected">
+                            REJECTED
+                        </button>
+                        <button class="gallery-filter" data-status="all">
+                            ALL
+                        </button>
+                    </div>
+
+                    <p id="galleryAdminMessage" class="admin-table-message">
+                        Loading submissions...
+                    </p>
+
+                    <div id="adminGalleryGrid" class="admin-gallery-grid"></div>
+                                </section>
+
+                                <!-- LEARNING MANAGER -->
+<section class="admin-section" id="adminLearningSection">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-tag">EDUCATION SYSTEM</span>
+            <h2>LEARNING MANAGER</h2>
+            <p>Manage educational YouTube videos for the class.</p>
+        </div>
+    </div>
+
+    <div class="admin-panel">
+        <h3 id="learningFormTitle">ADD NEW VIDEO</h3>
+
+        <form id="adminLearningForm">
+
+            <input
+                type="hidden"
+                id="learningVideoId"
+            >
+
+            <div class="form-group">
+                <label for="learningTitle">VIDEO TITLE</label>
+                <input
+                    type="text"
+                    id="learningTitle"
+                    maxlength="150"
+                    placeholder="Enter video title"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="learningSubject">SUBJECT</label>
+                <input
+                    type="text"
+                    id="learningSubject"
+                    maxlength="100"
+                    placeholder="Example: Mathematics"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="learningTeacher">TEACHER</label>
+                <input
+                    type="text"
+                    id="learningTeacher"
+                    maxlength="100"
+                    placeholder="Enter teacher's name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="learningYoutubeUrl">YOUTUBE URL</label>
+                <input
+                    type="url"
+                    id="learningYoutubeUrl"
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    required
+                >
+            </div>
+
+            <div class="admin-actions">
+                <button type="submit" class="admin-button">
+                    SAVE VIDEO
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelLearningEdit"
+                    class="admin-button secondary"
+                    hidden
+                >
+                    CANCEL EDIT
+                </button>
+            </div>
+
+            <p id="adminLearningMessage"></p>
+
+        </form>
+    </div>
+
+    <div class="admin-panel">
+        <h3>MANAGED VIDEOS</h3>
+
+        <button
+            type="button"
+            id="refreshAdminLearning"
+            class="admin-button secondary"
+        >
+            REFRESH VIDEOS
+        </button>
+
+        <div id="adminLearningList"></div>
+    </div>
+
+</section>
+
+
+                <!-- ACHIEVEMENTS MANAGEMENT -->
+                <section class="admin-panel-section">
+
+                    <div class="admin-section-heading">
+                        <div>
+                            <span class="section-tag">CLASS MILESTONES</span>
+                            <h2>ACHIEVEMENTS CONTROL</h2>
+                        </div>
+
+                        <button class="admin-refresh" id="refreshAdminAchievements">
+                            ↻ REFRESH
+                        </button>
+                    </div>
+
+                    <p class="admin-table-message">
+                        Create and manage achievements that appear on the class website.
+                    </p>
+
+                    <form id="achievementForm" class="achievement-admin-form">
+
+                        <input type="hidden" id="achievementId">
+
+                        <div class="asset-form-group">
+                            <label for="achievementTitle">ACHIEVEMENT TITLE</label>
+                            <input
+                                type="text"
+                                id="achievementTitle"
+                                maxlength="100"
+                                placeholder="Example: First Website Launch"
+                                required
+                            >
+                        </div>
+
+                        <div class="asset-form-group">
+                            <label for="achievementDescription">DESCRIPTION</label>
+                            <textarea
+                                id="achievementDescription"
+                                maxlength="500"
+                                rows="3"
+                                placeholder="Describe this achievement..."
+                            ></textarea>
+                        </div>
+
+                        <div class="asset-form-group">
+                            <label for="achievementIcon">ICON / EMOJI</label>
+                            <input
+                                type="text"
+                                id="achievementIcon"
+                                maxlength="20"
+                                placeholder="🏆"
+                            >
+                            <small>Example: 🏆 ⭐ 🎯 🚀</small>
+                        </div>
+
+                        <div class="achievement-form-actions">
+                            <button type="submit" class="asset-upload-button" id="saveAchievementButton">
+                                + CREATE ACHIEVEMENT
+                            </button>
+
+                            <button type="button" class="admin-refresh" id="cancelAchievementEdit" hidden>
+                                CANCEL EDIT
+                            </button>
+                        </div>
+
+                        <p id="achievementAdminMessage" class="admin-table-message"></p>
+
+                    </form>
+
+                    <div class="admin-section-heading asset-list-heading">
+                        <h2>EXISTING ACHIEVEMENTS</h2>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ICON</th>
+                                    <th>TITLE</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="adminAchievements">
+                                <tr>
+                                    <td colspan="5">Loading achievements...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="adminAchievementsMessage" class="admin-table-message"></p>
+
+                </section>
+
+                <!-- WEBSITE IDEAS MANAGEMENT -->
+<section class="admin-panel-section">
+
+    <div class="admin-section-heading">
+        <div>
+            <span class="section-tag">COMMUNITY FEEDBACK</span>
+            <h2>WEBSITE IDEAS MANAGEMENT</h2>
+        </div>
+
+        <button class="admin-refresh" id="refreshAdminIdeas">
+            ↻ REFRESH
+        </button>
+    </div>
+
+    <p class="admin-table-message">
+        Review suggestions submitted by students and manage their status.
+    </p>
+
+    <div class="gallery-admin-filters">
+        <button class="idea-admin-filter active" data-status="pending">
+            PENDING
+        </button>
+        <button class="idea-admin-filter" data-status="accepted">
+            ACCEPTED
+        </button>
+        <button class="idea-admin-filter" data-status="rejected">
+            REJECTED
+        </button>
+        <button class="idea-admin-filter" data-status="all">
+            ALL
+        </button>
+    </div>
+
+    <p id="adminIdeasMessage" class="admin-table-message">
+        Loading website ideas...
+    </p>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>STUDENT</th>
+                    <th>TITLE</th>
+                    <th>DESCRIPTION</th>
+                    <th>DATE</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminWebsiteIdeas">
+                <tr>
+                    <td colspan="7">Loading website ideas...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+            </section>
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
