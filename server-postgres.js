@@ -37,7 +37,7 @@ const galleryUpload = multer({
 
 const assetsUpload = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: 20 * 1024 * 1024 },
+    limits: { fileSize: 200 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
         const allowed = [
             "application/pdf",
@@ -45,14 +45,19 @@ const assetsUpload = multer({
             "image/png",
             "image/webp",
             "application/zip",
+            "application/vnd.android.package-archive",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "application/vnd.openxmlformats-officedocument.presentationml.presentation"
         ];
 
-        if (!allowed.includes(file.mimetype)) {
-            return cb(new Error("File type not supported."));
-        }
+        const isApk =
+    path.extname(file.originalname).toLowerCase() === ".apk";
+
+if (!allowed.includes(file.mimetype) &&
+    !(isApk && file.mimetype === "application/octet-stream")) {
+    return cb(new Error("File type not supported."));
+}
         cb(null, true);
     }
 });
@@ -760,18 +765,24 @@ app.post(
         }
 
         const buffer = req.file.buffer;
-        const mime = req.file.mimetype;
+        const isApk =
+    path.extname(req.file.originalname).toLowerCase() === ".apk";
+
+const mime = isApk
+    ? "application/vnd.android.package-archive"
+    : req.file.mimetype;
 
         const extensions = {
-            "application/pdf": "pdf",
-            "image/jpeg": "jpg",
-            "image/png": "png",
-            "image/webp": "webp",
-            "application/zip": "zip",
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
-            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
-            "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx"
-        };
+    "application/pdf": "pdf",
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "application/zip": "zip",
+    "application/vnd.android.package-archive": "apk",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx"
+};
 
         const extension = extensions[mime];
 
@@ -858,7 +869,7 @@ app.get("/api/assets/download/:id", requireLogin, asyncHandler(async (req, res) 
 
     if (!asset) return res.status(404).end();
 
-    if (!/^[a-f0-9-]+\.(pdf|jpg|png|webp|zip|docx|xlsx|pptx)$/i.test(asset.filename)) {
+    if (!/^[a-f0-9-]+\.(pdf|jpg|png|webp|zip|apk|docx|xlsx|pptx)$/i.test(asset.filename)) {
         return res.status(400).end();
     }
 

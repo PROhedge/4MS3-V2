@@ -48,30 +48,46 @@ function displayAssets() {
 
     assetsMessage.textContent = "";
 
-    filteredAssets.forEach(asset => {
-        const card = document.createElement("article");
-        card.className = "asset-card";
+    
+filteredAssets.forEach(asset => {
+    const card = document.createElement("article");
+    card.className = "asset-card";
 
-        const icon = document.createElement("div");
-        icon.className = "asset-icon";
-        icon.textContent = getAssetIcon(asset.original_name);
+    const isApk = asset.original_name.toLowerCase().endsWith(".apk");
 
-        const title = document.createElement("h3");
-        title.textContent = asset.title;
+    if (isApk) {
+        card.classList.add("asset-card-apk");
+    }
 
-        const filename = document.createElement("p");
-        filename.className = "asset-filename";
-        filename.textContent = asset.original_name;
+    const icon = document.createElement("div");
+    icon.className = "asset-icon";
+    icon.textContent = isApk ? "📱" : getAssetIcon(asset.original_name);
 
-        const download = document.createElement("a");
-        download.className = "asset-download";
-        download.href = `/api/assets/download/${asset.id}`;
-        download.textContent = "↓ DOWNLOAD";
+    const title = document.createElement("h3");
+    title.textContent = asset.title;
 
+    const filename = document.createElement("p");
+    filename.className = "asset-filename";
+    filename.textContent = asset.original_name;
+
+    const download = document.createElement("a");
+    download.className = "asset-download";
+    download.href = `/api/assets/download/${asset.id}`;
+    download.textContent = isApk ? "↓ DOWNLOAD APP" : "↓ DOWNLOAD";
+
+    if (isApk) {
+        const badge = document.createElement("span");
+        badge.className = "apk-badge";
+        badge.textContent = "ANDROID APPLICATION";
+
+        card.append(icon, badge, title, filename, download);
+    } else {
         card.append(icon, title, filename, download);
+    }
 
-        assetsGrid.appendChild(card);
-    });
+    assetsGrid.appendChild(card);
+});
+
 }
 
 async function loadAssets() {

@@ -233,3 +233,49 @@
         background: rgba(0, 0, 0, 0.65);
     }
 }
+
+/* =================================
+   ANDROID APK SPECIAL ASSET CARDS
+================================= */
+
+.asset-card-apk {
+    background: linear-gradient(145deg, #10271f, #101c30 75%);
+    border: 1px solid rgba(75, 220, 145, .35);
+    position: relative;
+    overflow: hidden;
+}
+
+.asset-card-apk:hover {
+    border-color: #4bdc91;
+    box-shadow: 0 0 22px rgba(75, 220, 145, .15);
+    transform: translateY(-5px);
+}
+
+.asset-card-apk .asset-icon {
+    color: #4bdc91;
+    background: rgba(75, 220, 145, .13);
+    font-size: 25px;
+}
+
+.apk-badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 6px 9px;
+    color: #4bdc91;
+    background: rgba(75, 220, 145, .10);
+    border: 1px solid rgba(75, 220, 145, .3);
+    border-radius: 4px;
+    font: 700 9px "Orbitron", sans-serif;
+    letter-spacing: 1px;
+}
+
+.asset-card-apk .asset-download {
+    color: #071b12;
+    background: #4bdc91;
+    transition: .2s ease;
+}
+
+.asset-card-apk .asset-download:hover {
+    background: #70f5ae;
+    box-shadow: 0 0 15px rgba(75, 220, 145, .3);
+}
