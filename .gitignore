@@ -1,22 +1,40 @@
 
+# Dependencies
 node_modules/
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
+# Local databases and backups
 database.db
+database-backup.db
 *.sqlite
 *.sqlite3
 
+# Sessions and private data
 sessions/
 session/
-
 uploads/
 private/
-.idea/
 
+# Temporary migration and inspection scripts
+inspect-db.js
+inspect-counts.js
+inspect-schema.js
+export-database.js
+migration-data.json
+test-supabase.js
+import-database.js
+migrate-upload-files.js
+inspect-postgres.js
+
+# Android build files
 android/.gradle/
 android/**/build/
 android/local.properties
 
+# IDE and system files
+.idea/
 .DS_Store
