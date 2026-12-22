@@ -1344,3 +1344,32 @@ button {
         font-size: 21px;
     }
 }
+
+/* LOGOUT BUTTON */
+#logoutButton {
+    background: rgba(255, 65, 65, 0.12);
+    color: #ff5b5b;
+    border: 1px solid rgba(255, 65, 65, 0.4);
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#logoutButton:hover {
+    background: #ff4545;
+    color: #fff;
+    border-color: #ff4545;
+    box-shadow: 0 0 15px rgba(255, 65, 65, 0.35);
+    transform: translateY(-2px);
+}
+
+#logoutButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}

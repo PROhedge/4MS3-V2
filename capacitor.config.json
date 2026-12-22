@@ -1,5 +1,10 @@
+
 {
   "appId": "com.ms3v2.app",
   "appName": "4MS3 V2",
-  "webDir": "public"
+  "webDir": "public",
+  "server": {
+    "url": "https://fourms3-v2.onrender.com",
+    "cleartext": false
+  }
 }

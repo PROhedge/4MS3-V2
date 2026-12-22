@@ -307,6 +307,67 @@ if (loginForm) {
     });
 }
 
+// GUEST LOGIN
+const guestLoginButton = document.getElementById("guestLoginButton");
+
+if (guestLoginButton) {
+    guestLoginButton.addEventListener("click", async () => {
+        const message = document.getElementById("loginMessage");
+
+        guestLoginButton.disabled = true;
+        message.textContent = "Entering as guest...";
+        message.className = "auth-message";
+
+        try {
+            const response = await fetch("/api/auth/guest", {
+                method: "POST"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Guest login failed.");
+            }
+
+            message.textContent = "Welcome, Guest! Redirecting...";
+            message.classList.add("success");
+
+            window.location.replace("index.html");
+
+        } catch (error) {
+            message.textContent = error.message;
+            guestLoginButton.disabled = false;
+        }
+    });
+}
+
+// LOGOUT
+const logoutButton = document.getElementById("logoutButton");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", async () => {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "LOGGING OUT...";
+
+        try {
+            const response = await fetch("/api/logout", {
+                method: "POST"
+            });
+
+            if (!response.ok) {
+                throw new Error("Logout failed.");
+            }
+
+            window.location.replace("login.html");
+
+        } catch (error) {
+            alert(error.message);
+            logoutButton.disabled = false;
+            logoutButton.textContent = "LOG OUT";
+        }
+    });
+}
+
 // FIRST-TIME ACCOUNT ACTIVATION
 const activateForm = document.getElementById("activateForm");
 

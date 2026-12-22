@@ -118,10 +118,31 @@ async function getMany(sql, params = []) {
     return result.rows;
 }
 
+// Allow members and guests to access read-only pages.
 function requireLogin(req, res, next) {
-    if (!req.session.memberId) {
-        return res.status(401).json({ error: "Please log in first." });
+    if (!req.session.memberId && !req.session.isGuest) {
+        return res.status(401).json({
+            error: "Please log in first."
+        });
     }
+
+    next();
+}
+
+// Only real member accounts can perform member actions.
+function requireMember(req, res, next) {
+    if (req.session.isGuest) {
+        return res.status(403).json({
+            error: "Guests cannot perform this action. Please log in as a member."
+        });
+    }
+
+    if (!req.session.memberId) {
+        return res.status(401).json({
+            error: "Please log in first."
+        });
+    }
+
     next();
 }
 
@@ -130,15 +151,19 @@ const requireAdmin = asyncHandler(async (req, res, next) => {
         return res.status(401).json({ error: "Please log in first." });
     }
 
-    const member = await getOne(
-        "SELECT role FROM members WHERE id = $1",
-        [req.session.memberId]
-    );
+        let isAdmin = false;
 
-    if (!member || member.role !== "admin") {
-        return res.status(403).json({
-            error: "Administrator access required."
-        });
+    if (!req.session.isGuest) {
+        const member = await getOne(
+            "SELECT role FROM members WHERE id = $1",
+            [req.session.memberId]
+        );
+
+        isAdmin = !!member && member.role === "admin";
+    }
+
+    if (image.status !== "approved" && !isAdmin) {
+        return res.status(403).end();
     }
 
     next();
@@ -184,9 +209,28 @@ app.get("/health", (req, res) => {
     res.json({ status: "ok" });
 });
 
+
 // ==========================================
 // AUTHENTICATION
 // ==========================================
+
+// GUEST LOGIN
+app.post("/api/auth/guest", asyncHandler(async (req, res) => {
+    if (!checkOrigin(req, res)) return;
+
+    await regenerateSession(req);
+
+    req.session.isGuest = true;
+    req.session.cookie.maxAge = 12 * 60 * 60 * 1000;
+
+    await saveSession(req);
+
+    res.json({
+        success: true,
+        message: "Welcome, Guest!"
+    });
+}));
+
 
 app.post("/api/auth/activate", asyncHandler(async (req, res) => {
     const { fullName, memberNumber, activationCode, password } = req.body;
@@ -283,6 +327,22 @@ app.post("/api/auth/login", asyncHandler(async (req, res) => {
 }));
 
 app.get("/api/me", requireLogin, asyncHandler(async (req, res) => {
+
+    // Guest account
+    if (req.session.isGuest) {
+        return res.json({
+            loggedIn: true,
+            guest: true,
+            member: {
+                id: null,
+                full_name: "Guest",
+                gender: null,
+                role: "guest"
+            }
+        });
+    }
+
+    // Normal member account
     const member = await getOne(
         `SELECT id, full_name, gender, role
          FROM members WHERE id = $1`,
@@ -290,10 +350,15 @@ app.get("/api/me", requireLogin, asyncHandler(async (req, res) => {
     );
 
     if (!member) {
-        return res.status(401).json({ error: "Account not found." });
+        return res.status(401).json({
+            error: "Account not found."
+        });
     }
 
-    res.json({ loggedIn: true, member });
+    res.json({
+        loggedIn: true,
+        member
+    });
 }));
 
 app.post("/api/logout", requireLogin, (req, res) => {
@@ -446,7 +511,7 @@ app.put("/api/admin/members/:id", requireAdmin, asyncHandler(async (req, res) =>
 
 app.post(
     "/api/gallery/upload",
-    requireLogin,
+    requireMember,
     galleryUpload.single("image"),
     asyncHandler(async (req, res) => {
         if (!checkOrigin(req, res)) return;
@@ -545,7 +610,7 @@ app.get("/api/gallery/image/:id", requireLogin, asyncHandler(async (req, res) =>
     res.send(image.file_data);
 }));
 
-app.get("/api/gallery/mine", requireLogin, asyncHandler(async (req, res) => {
+app.get("/api/gallery/mine", requireMember, asyncHandler(async (req, res) => {
     const submissions = await getMany(`
         SELECT id, status, created_at
         FROM gallery
@@ -1169,7 +1234,7 @@ app.get("/api/roster/count", asyncHandler(async (req, res) => {
 // WEBSITE IDEAS
 // ==========================================
 
-app.get("/api/website-ideas", requireLogin, asyncHandler(async (req, res) => {
+app.get("/api/website-ideas", requireMember, asyncHandler(async (req, res) => {
     const ideas = await getMany(`
         SELECT id, title, description, status, created_at
         FROM website_ideas
@@ -1180,7 +1245,7 @@ app.get("/api/website-ideas", requireLogin, asyncHandler(async (req, res) => {
     res.json(ideas);
 }));
 
-app.post("/api/website-ideas", requireLogin, asyncHandler(async (req, res) => {
+app.post("/api/website-ideas", requireMember, asyncHandler(async (req, res) => {
     if (!checkOrigin(req, res)) return;
 
     const { title, description } = req.body || {};
