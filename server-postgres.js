@@ -146,24 +146,23 @@ function requireMember(req, res, next) {
     next();
 }
 
+
 const requireAdmin = asyncHandler(async (req, res, next) => {
     if (!req.session.memberId) {
-        return res.status(401).json({ error: "Please log in first." });
+        return res.status(401).json({
+            error: "Please log in first."
+        });
     }
 
-        let isAdmin = false;
+    const member = await getOne(
+        "SELECT role FROM members WHERE id = $1",
+        [req.session.memberId]
+    );
 
-    if (!req.session.isGuest) {
-        const member = await getOne(
-            "SELECT role FROM members WHERE id = $1",
-            [req.session.memberId]
-        );
-
-        isAdmin = !!member && member.role === "admin";
-    }
-
-    if (image.status !== "approved" && !isAdmin) {
-        return res.status(403).end();
+    if (!member || member.role !== "admin") {
+        return res.status(403).json({
+            error: "Admin access required."
+        });
     }
 
     next();
@@ -587,15 +586,18 @@ app.get("/api/gallery/image/:id", requireLogin, asyncHandler(async (req, res) =>
 
     if (!image) return res.status(404).end();
 
-    const member = await getOne(
-        "SELECT role FROM members WHERE id = $1",
-        [req.session.memberId]
-    );
+        let isAdmin = false;
 
-    if (
-        image.status !== "approved" &&
-        (!member || member.role !== "admin")
-    ) {
+    if (!req.session.isGuest) {
+        const member = await getOne(
+            "SELECT role FROM members WHERE id = $1",
+            [req.session.memberId]
+        );
+
+        isAdmin = !!member && member.role === "admin";
+    }
+
+    if (image.status !== "approved" && !isAdmin) {
         return res.status(403).end();
     }
 
