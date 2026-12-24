@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+    <title>4MS3 V2 | Class Chat</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">4</div>
+            <div>
+                <h2>4MS3 <span>V2</span></h2>
+                <small>CLASS NETWORK</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>Home</span></a>
+            <a href="crew.html" class="nav-link"><span class="nav-icon">♟</span><span>Crew</span></a>
+            <a href="chat.html" class="nav-link active"><span class="nav-icon">➤</span><span>Class Chat</span></a>
+            <a href="gallery.html" class="nav-link"><span class="nav-icon">▧</span><span>Gallery</span></a>
+            <a href="tier-list.html" class="nav-link"><span class="nav-icon">▤</span><span>Tier List</span></a>
+            <a href="assets.html" class="nav-link"><span class="nav-icon">⇩</span><span>Assets</span></a>
+            <a href="achievements.html" class="nav-link"><span class="nav-icon">★</span><span>Achievements</span></a>
+            <a href="learning.html" class="nav-link"><span class="nav-icon">▣</span><span>Learning</span></a>
+            <a href="website-ideas.html" class="nav-link"><span class="nav-icon">✉</span><span>Website Ideas</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>SYSTEM ONLINE
+            </div>
+            <p>4MS3 V2 · CLASS CHAT</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+            <div class="breadcrumb">4MS3 <span>/</span> Class Chat</div>
+
+            <div class="topbar-right">
+                <button id="logoutButton" class="admin-logout">LOG OUT</button>
+            </div>
+        </header>
+
+        <div class="page-content chat-page">
+
+            <section class="chat-banner">
+                <div>
+                    <span class="section-tag">THE CLASS COMMUNITY</span>
+                    <h1>CLASS <span>CHAT</span></h1>
+                    <p>One class. One conversation. Everyone together.</p>
+                </div>
+
+                <div class="chat-banner-icon">✉</div>
+            </section>
+
+            <section class="chat-container">
+
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <div class="chat-group-avatar">4</div>
+                        <div>
+                            <h2>4MS3 GROUP CHAT</h2>
+                            <p><span class="chat-online-dot"></span> Class conversation</p>
+                        </div>
+                    </div>
+
+                    <button id="refreshChatButton" class="chat-refresh" aria-label="Refresh chat">
+                        ↻
+                    </button>
+                </div>
+
+                <div class="chat-notice">
+                    <span>◈</span>
+                    Messages automatically disappear from the chat after 7 days.
+                </div>
+
+                <div class="chat-messages" id="chatMessages" aria-live="polite">
+                    <div class="chat-loading">
+                        <div class="chat-loader"></div>
+                        <p>Loading the conversation...</p>
+                    </div>
+                </div>
+
+                <button id="scrollBottomButton" class="scroll-bottom-button" hidden aria-label="Scroll to latest messages">
+                    ↓
+                </button>
+
+                <form class="chat-composer" id="chatForm">
+                    <div class="chat-input-wrapper">
+                        <textarea
+                            id="chatInput"
+                            placeholder="Message the class..."
+                            maxlength="1000"
+                            rows="1"
+                            required
+                            aria-label="Write a message"
+                        ></textarea>
+
+                        <span id="chatCharCount">0/1000</span>
+                    </div>
+
+                    <button type="submit" id="sendMessageButton" class="chat-send-button" aria-label="Send message">
+                        <span>➤</span>
+                    </button>
+                </form>
+
+                <div id="chatStatus" class="chat-status" role="status"></div>
+
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- Guest login popup -->
+<div class="chat-login-overlay" id="chatLoginOverlay" hidden>
+    <div class="chat-login-popup">
+        <div class="chat-login-icon">🔒</div>
+        <span class="section-tag">MEMBERS ONLY</span>
+        <h2>HOLD ON!</h2>
+        <p>You need to log in with your student account to access the 4MS3 Class Chat.</p>
+        <a href="login.html" class="chat-login-button">LOG IN</a>
+        <a href="index.html" class="chat-back-link">Back to Home</a>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script src="chat.js"></script>
+
+</body>
+</html>

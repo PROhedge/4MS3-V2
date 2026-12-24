@@ -482,6 +482,67 @@
 
                 </section>
 
+                <!-- CLASS CHAT ARCHIVE MANAGEMENT -->
+<section class="admin-panel-section">
+
+    <div class="admin-section-heading">
+        <div>
+            <span class="section-tag">CHAT MANAGEMENT</span>
+            <h2>CLASS CHAT ARCHIVE</h2>
+        </div>
+
+        <div class="admin-actions">
+            <button class="admin-refresh" id="refreshChatArchives">
+                ↻ REFRESH
+            </button>
+
+            <a
+                href="/api/admin/chat/archives/download"
+                class="admin-refresh"
+                id="downloadChatArchive"
+            >
+                ↓ DOWNLOAD ARCHIVE
+            </a>
+        </div>
+    </div>
+
+    <p class="admin-table-message">
+        Messages older than 7 days are automatically moved here.
+        Download the complete archive as a JSON file.
+    </p>
+
+    <div class="tier-admin-search">
+        <input
+            type="search"
+            id="chatArchiveSearch"
+            placeholder="Search messages or students..."
+            aria-label="Search archived chat messages"
+        >
+    </div>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>STUDENT</th>
+                    <th>MESSAGE</th>
+                    <th>MESSAGE DATE</th>
+                    <th>ARCHIVED DATE</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminChatArchives">
+                <tr>
+                    <td colspan="4">Loading archived messages...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p id="chatArchiveMessage" class="admin-table-message"></p>
+
+</section>
+
                 <!-- WEBSITE IDEAS MANAGEMENT -->
 <section class="admin-panel-section">
 

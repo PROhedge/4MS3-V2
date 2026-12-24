@@ -1348,6 +1348,229 @@ app.delete("/api/admin/website-ideas/:id", requireAdmin, asyncHandler(async (req
 }));
 
 // ==========================================
+// CLASS CHAT API
+// ==========================================
+
+// Load chat history (members only)
+app.get("/api/chat/messages", requireMember, asyncHandler(async (req, res) => {
+    const result = await pool.query(`
+        SELECT
+            chat_messages.id,
+            chat_messages.message,
+            chat_messages.created_at,
+            members.id AS member_id,
+            members.full_name,
+            members.gender
+        FROM chat_messages
+        INNER JOIN members
+            ON members.id = chat_messages.member_id
+        WHERE chat_messages.created_at >= NOW() - INTERVAL '7 days'
+        ORDER BY chat_messages.created_at ASC
+        LIMIT 300
+    `);
+
+    res.json({ success: true, messages: result.rows });
+}));
+
+// Send a message (members only)
+app.post("/api/chat/messages", requireMember, asyncHandler(async (req, res) => {
+    if (!checkOrigin(req, res)) return;
+
+    const message = typeof req.body.message === "string"
+        ? req.body.message.trim()
+        : "";
+
+    if (!message) {
+        return res.status(400).json({ error: "Message cannot be empty." });
+    }
+
+    if (message.length > 1000) {
+        return res.status(400).json({
+            error: "Messages cannot exceed 1000 characters."
+        });
+    }
+
+    const result = await pool.query(`
+        INSERT INTO chat_messages (member_id, message)
+        VALUES ($1, $2)
+        RETURNING id, message, created_at
+    `, [req.session.memberId, message]);
+
+    const member = await getOne(`
+        SELECT id, full_name, gender
+        FROM members
+        WHERE id = $1
+    `, [req.session.memberId]);
+
+    res.status(201).json({
+        success: true,
+        message: {
+            ...result.rows[0],
+            member_id: member.id,
+            full_name: member.full_name,
+            gender: member.gender
+        }
+    });
+}));
+
+// Delete a message (administrators only)
+app.delete("/api/admin/chat/messages/:id", requireAdmin, asyncHandler(async (req, res) => {
+    if (!checkOrigin(req, res)) return;
+
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id < 1) {
+        return res.status(400).json({ error: "Invalid message ID." });
+    }
+
+    const result = await pool.query(
+        "DELETE FROM chat_messages WHERE id = $1",
+        [id]
+    );
+
+    if (!result.rowCount) {
+        return res.status(404).json({ error: "Message not found." });
+    }
+
+    res.json({
+        success: true,
+        message: "Chat message deleted."
+    });
+}));
+
+
+// ==========================================
+// AUTOMATIC CHAT MESSAGE ARCHIVING
+// ==========================================
+
+async function archiveExpiredChatMessages() {
+    const result = await pool.query(`
+        WITH expired AS (
+            SELECT
+                cm.id,
+                cm.member_id,
+                m.full_name,
+                m.gender,
+                cm.message,
+                cm.created_at
+            FROM chat_messages cm
+            INNER JOIN members m
+                ON m.id = cm.member_id
+            WHERE cm.created_at < NOW() - INTERVAL '7 days'
+        ),
+        archived AS (
+            INSERT INTO chat_message_archives (
+                original_message_id,
+                member_id,
+                full_name,
+                gender,
+                message,
+                created_at
+            )
+            SELECT
+                id,
+                member_id,
+                full_name,
+                gender,
+                message,
+                created_at
+            FROM expired
+            ON CONFLICT (original_message_id)
+            DO UPDATE SET
+                original_message_id = EXCLUDED.original_message_id
+            RETURNING original_message_id
+        ),
+        deleted AS (
+            DELETE FROM chat_messages cm
+            USING archived a
+            WHERE cm.id = a.original_message_id
+            RETURNING cm.id
+        )
+        SELECT COUNT(*)::int AS archived_count
+        FROM deleted;
+    `);
+
+    const count = result.rows[0].archived_count;
+
+    if (count > 0) {
+        console.log(`Chat Archive: ${count} message(s) archived.`);
+    }
+
+    return count;
+}
+
+
+// ==========================================
+// ADMIN: CHAT MESSAGE ARCHIVES
+// ==========================================
+
+// View archived messages
+app.get(
+    "/api/admin/chat/archives",
+    requireAdmin,
+    asyncHandler(async (req, res) => {
+        const result = await pool.query(`
+            SELECT
+                id,
+                original_message_id,
+                member_id,
+                full_name,
+                gender,
+                message,
+                created_at,
+                archived_at
+            FROM chat_message_archives
+            ORDER BY created_at DESC
+            LIMIT 500
+        `);
+
+        res.json({
+            success: true,
+            archives: result.rows
+        });
+    })
+);
+
+// Download all archived messages as JSON
+app.get(
+    "/api/admin/chat/archives/download",
+    requireAdmin,
+    asyncHandler(async (req, res) => {
+        const result = await pool.query(`
+            SELECT
+                original_message_id,
+                member_id,
+                full_name,
+                gender,
+                message,
+                created_at,
+                archived_at
+            FROM chat_message_archives
+            ORDER BY created_at ASC
+        `);
+
+        const archive = {
+            exported_at: new Date().toISOString(),
+            total_messages: result.rowCount,
+            messages: result.rows
+        };
+
+        res.setHeader(
+            "Content-Type",
+            "application/json; charset=utf-8"
+        );
+
+        res.setHeader(
+            "Content-Disposition",
+            'attachment; filename="4MS3-chat-archive.json"'
+        );
+
+        res.send(JSON.stringify(archive, null, 2));
+    })
+);
+
+
+// ==========================================
 // ERROR HANDLING AND STARTUP
 // ==========================================
 
@@ -1375,6 +1598,67 @@ app.use((error, req, res, next) => {
 
 async function startServer() {
     await pool.query("SELECT 1");
+
+    // ==========================================
+    // CLASS CHAT DATABASE
+    // ==========================================
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS chat_messages (
+            id SERIAL PRIMARY KEY,
+            member_id INTEGER NOT NULL
+                REFERENCES members(id) ON DELETE CASCADE,
+            message TEXT NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+    `);
+
+    await pool.query(`
+        CREATE INDEX IF NOT EXISTS
+        idx_chat_messages_created_at
+        ON chat_messages(created_at);
+    `);
+
+// ==========================================
+// CLASS CHAT ARCHIVE DATABASE
+// ==========================================
+
+await pool.query(`
+    CREATE TABLE IF NOT EXISTS chat_message_archives (
+        id SERIAL PRIMARY KEY,
+        original_message_id INTEGER NOT NULL UNIQUE,
+        member_id INTEGER,
+        full_name TEXT NOT NULL,
+        gender TEXT,
+        message TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL,
+        archived_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+`);
+
+await pool.query(`
+    CREATE INDEX IF NOT EXISTS
+    idx_chat_archives_created_at
+    ON chat_message_archives(created_at);
+`);
+
+console.log("Class Chat archive database ready.");
+
+
+    console.log("Class Chat database ready.");
+
+
+    // Archive expired chat messages once every hour.
+    await archiveExpiredChatMessages();
+
+    setInterval(async () => {
+        try {
+            await archiveExpiredChatMessages();
+        } catch (error) {
+            console.error("Automatic chat archiving failed:", error);
+        }
+    }, 60 * 60 * 1000);
+
 
     app.listen(PORT, () => {
         console.log("--------------------------------");

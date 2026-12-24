@@ -264,6 +264,67 @@ async function checkExistingSession() {
 }
 
 checkExistingSession();
+// ==========================================
+// CLASS CHAT UNREAD MESSAGE BADGES
+// ==========================================
+
+if (
+    document.getElementById("chatQuickBadge") ||
+    document.getElementById("chatNavBadge")
+) {
+    const quickBadge = document.getElementById("chatQuickBadge");
+    const navBadge = document.getElementById("chatNavBadge");
+
+    let unreadCheckRunning = false;
+
+    async function updateChatUnreadBadges() {
+        if (unreadCheckRunning) return;
+        unreadCheckRunning = true;
+
+        try {
+            const meResponse = await fetch("/api/me");
+            if (!meResponse.ok) return;
+
+            const meData = await meResponse.json();
+
+            if (!meData.member || meData.guest) return;
+
+            const memberId = meData.member.id;
+            const storageKey = `chatLastRead_${memberId}`;
+
+            let lastRead = localStorage.getItem(storageKey);
+
+            if (!lastRead) {
+                lastRead = new Date().toISOString();
+                localStorage.setItem(storageKey, lastRead);
+            }
+
+            const messagesResponse = await fetch("/api/chat/messages");
+            if (!messagesResponse.ok) return;
+
+            const messagesData = await messagesResponse.json();
+
+            const unread = (messagesData.messages || []).filter(message =>
+                Number(message.member_id) !== Number(memberId) &&
+                new Date(message.created_at).getTime() >
+                new Date(lastRead).getTime()
+            ).length;
+
+            [quickBadge, navBadge].filter(Boolean).forEach(badge => {
+                badge.textContent = unread > 99 ? "99+" : String(unread);
+                badge.hidden = unread === 0;
+            });
+
+        } catch (error) {
+            console.error("Chat unread count error:", error);
+        } finally {
+            unreadCheckRunning = false;
+        }
+    }
+
+    updateChatUnreadBadges();
+    setInterval(updateChatUnreadBadges, 10000);
+}
 
 // LOGIN FORM
 const loginForm = document.getElementById("loginForm");

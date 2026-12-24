@@ -14,6 +14,82 @@ if (adminContent) {
     let websiteIdeas = [];
 let websiteIdeasFilter = "pending";
 
+let chatArchives = [];
+
+// ==========================================
+// ADMIN: CLASS CHAT ARCHIVES
+// ==========================================
+
+async function loadChatArchives() {
+    const table = document.getElementById("adminChatArchives");
+    const message = document.getElementById("chatArchiveMessage");
+
+    message.textContent = "Loading archived messages...";
+    table.replaceChildren();
+
+    try {
+        const response = await fetch("/api/admin/chat/archives");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not load chat archives.");
+        }
+
+        chatArchives = data.archives || [];
+        displayChatArchives();
+
+    } catch (error) {
+        console.error("Chat archive error:", error);
+        message.textContent = error.message;
+    }
+}
+
+function displayChatArchives() {
+    const table = document.getElementById("adminChatArchives");
+    const message = document.getElementById("chatArchiveMessage");
+    const search = document
+        .getElementById("chatArchiveSearch")
+        .value.trim().toLowerCase();
+
+    const filtered = chatArchives.filter(item =>
+        String(item.full_name || "").toLowerCase().includes(search) ||
+        String(item.message || "").toLowerCase().includes(search)
+    );
+
+    table.replaceChildren();
+
+    if (filtered.length === 0) {
+        const row = document.createElement("tr");
+        const cell = createCell("No archived messages found.");
+        cell.colSpan = 4;
+        row.appendChild(cell);
+        table.appendChild(row);
+
+        message.textContent = "";
+        return;
+    }
+
+    filtered.forEach(item => {
+        const row = document.createElement("tr");
+
+        row.appendChild(createCell(item.full_name || "Unknown student"));
+        row.appendChild(createCell(item.message));
+
+        row.appendChild(createCell(
+            new Date(item.created_at).toLocaleString()
+        ));
+
+        row.appendChild(createCell(
+            new Date(item.archived_at).toLocaleString()
+        ));
+
+        table.appendChild(row);
+    });
+
+    message.textContent =
+        `Showing ${filtered.length} of ${chatArchives.length} archived messages.`;
+}
+
     function createCell(text, className = "") {
         const cell = document.createElement("td");
         cell.textContent = text;
@@ -1023,6 +1099,18 @@ async function deleteAdminWebsiteIdea(id, title) {
 
     // EVENT LISTENERS
 
+    // CHAT ARCHIVE EVENT LISTENERS
+
+document.getElementById("refreshChatArchives").addEventListener(
+    "click",
+    loadChatArchives
+);
+
+document.getElementById("chatArchiveSearch").addEventListener(
+    "input",
+    displayChatArchives
+);
+
 // WEBSITE IDEAS EVENT LISTENERS
 
 document.getElementById("refreshAdminIdeas").addEventListener(
@@ -1133,6 +1221,7 @@ document.getElementById("refreshTierListAdmin").addEventListener(
     await loadAdminAssets();
     await loadAdminAchievements();
     await loadAdminWebsiteIdeas();
+    await loadChatArchives();
 }
 
     initializeAdmin();
