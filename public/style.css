@@ -363,6 +363,7 @@ button {
     height: 260px;
     position: absolute;
     right: 75px;
+    left: auto;
     top: 25px;
     display: grid;
     place-items: center;
@@ -1411,4 +1412,1019 @@ button {
 
 .chat-quick-icon {
     font-size: 23px;
+}
+
+/* ==========================================
+   GLOBAL EVENT THEMES
+========================================== */
+
+:root {
+    --event-primary: #2563eb;
+    --event-secondary: #1e40af;
+    --event-background: #f4f6fb;
+    --event-surface: #ffffff;
+    --event-text: #172033;
+}
+
+/* DEFAULT */
+:root[data-theme="default"] {
+    --event-primary: #2563eb;
+    --event-secondary: #1e40af;
+    --event-background: #f4f6fb;
+    --event-surface: #ffffff;
+    --event-text: #172033;
+}
+
+/* RAMADAN */
+:root[data-theme="ramadan"] {
+    --event-primary: #16866a;
+    --event-secondary: #075443;
+    --event-background: #edf8f3;
+    --event-surface: #ffffff;
+    --event-text: #153b30;
+}
+
+/* EID AL-FITR */
+:root[data-theme="eid-fitr"] {
+    --event-primary: #d49a25;
+    --event-secondary: #a66d0b;
+    --event-background: #fff9e9;
+    --event-surface: #ffffff;
+    --event-text: #493718;
+}
+
+/* EID AL-ADHA */
+:root[data-theme="eid-adha"] {
+    --event-primary: #3976b8;
+    --event-secondary: #214e83;
+    --event-background: #eef5fc;
+    --event-surface: #ffffff;
+    --event-text: #19334f;
+}
+
+/* EXAM */
+:root[data-theme="exam"] {
+    --event-primary: #7652b8;
+    --event-secondary: #51338b;
+    --event-background: #f4f0fb;
+    --event-surface: #ffffff;
+    --event-text: #302344;
+}
+
+/* ==========================================
+   EVENT THEME DESIGN INTEGRATION
+========================================== */
+
+/* Apply event colors to the existing design */
+
+:root[data-theme="ramadan"],
+:root[data-theme="eid-fitr"],
+:root[data-theme="eid-adha"],
+:root[data-theme="exam"] {
+    --blue: var(--event-primary);
+}
+
+/* Navigation */
+.nav-link:hover {
+    background: color-mix(in srgb, var(--event-primary) 12%, transparent);
+}
+
+.nav-link.active {
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--event-primary) 22%, transparent),
+        transparent
+    );
+    border-color: color-mix(in srgb, var(--event-primary) 35%, transparent);
+    box-shadow: inset 3px 0 var(--event-primary);
+}
+
+/* Branding */
+.brand-logo,
+.auth-logo {
+    background: linear-gradient(
+        135deg,
+        var(--event-primary),
+        var(--event-secondary)
+    );
+}
+
+/* Main buttons */
+.primary-button,
+.secondary-button {
+    background: linear-gradient(
+        100deg,
+        var(--event-primary),
+        var(--event-secondary)
+    );
+}
+
+/* Hero highlights */
+.welcome-content h1 span,
+.crew-banner h1 span {
+    color: var(--event-primary);
+}
+
+.eyebrow,
+.section-tag {
+    color: var(--event-primary);
+}
+
+/* Decorative elements */
+.hero-core {
+    border-color: var(--event-primary);
+    background: linear-gradient(
+        145deg,
+        var(--event-secondary),
+        #101a30
+    );
+}
+
+.hero-ring {
+    border-top-color: var(--event-primary);
+}
+
+.banner-corner {
+    border-color: var(--event-primary);
+}
+
+/* Member cards */
+.member-card:not(.girl)::before {
+    background: var(--event-primary);
+}
+
+.member-number {
+    color: var(--event-primary);
+    background: color-mix(in srgb, var(--event-primary) 14%, transparent);
+}
+
+.member-avatar {
+    color: var(--event-primary);
+    border-color: color-mix(in srgb, var(--event-primary) 35%, transparent);
+    background: color-mix(in srgb, var(--event-primary) 14%, transparent);
+}
+
+/* Profile */
+.profile-avatar {
+    border-color: var(--event-primary);
+    color: var(--event-primary);
+}
+
+.profile-info-card strong {
+    color: var(--event-primary);
+}
+
+/* Login */
+.auth-heading h1 span,
+.auth-footer a,
+.back-link {
+    color: var(--event-primary);
+}
+
+.auth-form input:focus {
+    border-color: var(--event-primary);
+}
+
+/* Keep transitions smooth */
+.nav-link,
+.primary-button,
+.secondary-button,
+.member-card {
+    transition: all 0.2s ease;
+}
+
+/* ==========================================
+   EVENT THEME HOME BANNER
+========================================== */
+
+.welcome-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 75px;
+    left: auto;
+    top: 25px;
+    z-index: 2;
+}
+
+/* RAMADAN — NIGHT SKY */
+:root[data-theme="ramadan"] .welcome-banner {
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(111, 65, 170, 0.35), transparent 45%),
+        linear-gradient(120deg, #080d20, #17102e 65%, #24143d);
+    border: 1px solid rgba(180, 145, 255, 0.25);
+    box-shadow: 0 0 35px rgba(91, 54, 160, 0.15);
+}
+
+:root[data-theme="ramadan"] .welcome-banner::before {
+    content: "☾";
+    position: absolute;
+    right: 8%;
+    top: -85px;
+    font-size: 360px;
+    line-height: 1;
+    color: #e9d8a6;
+    opacity: 0.13;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+:root[data-theme="ramadan"] .welcome-banner::after {
+    content: "🏮                         🏮";
+    position: absolute;
+    top: 18px;
+    right: 30px;
+    font-size: 35px;
+    letter-spacing: 18px;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+:root[data-theme="ramadan"] .welcome-content h1 {
+    color: #f3edff;
+}
+
+:root[data-theme="ramadan"] .welcome-content h1 span {
+    color: #d2b5ff;
+}
+
+:root[data-theme="ramadan"] .hero-core {
+    background: linear-gradient(145deg, #302052, #11152c);
+    border-color: #c5a5ff;
+    color: #f0dcaa;
+}
+
+/* EID AL-FITR — GOLDEN CELEBRATION */
+:root[data-theme="eid-fitr"] .welcome-banner {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 215, 100, 0.45), transparent 40%),
+        linear-gradient(120deg, #fff8df, #ffedb0);
+    border: 1px solid rgba(212, 154, 37, 0.35);
+    box-shadow: 0 0 35px rgba(212, 154, 37, 0.12);
+}
+
+:root[data-theme="eid-fitr"] .welcome-banner::before {
+    content: "✦";
+    position: absolute;
+    right: 12%;
+    top: -65px;
+    font-size: 330px;
+    color: #d49a25;
+    opacity: 0.13;
+    pointer-events: none;
+}
+
+:root[data-theme="eid-fitr"] .welcome-banner::after {
+    content: "🏮     ✨     🏮";
+    position: absolute;
+    right: 35px;
+    top: 22px;
+    font-size: 32px;
+    letter-spacing: 8px;
+    pointer-events: none;
+}
+
+:root[data-theme="eid-fitr"] .welcome-content h1 {
+    color: #493718;
+}
+
+:root[data-theme="eid-fitr"] .welcome-content p {
+    color: #725b32;
+}
+
+:root[data-theme="eid-fitr"] .hero-core {
+    background: linear-gradient(145deg, #f5c84c, #d49a25);
+    color: #493718;
+    border-color: #b77b13;
+}
+
+/* EID AL-ADHA — GREEN CELEBRATION */
+:root[data-theme="eid-adha"] .welcome-banner {
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(100, 190, 125, 0.3), transparent 45%),
+        linear-gradient(120deg, #092b20, #10583c 70%, #174b35);
+    border: 1px solid rgba(100, 210, 145, 0.3);
+    box-shadow: 0 0 35px rgba(20, 130, 75, 0.15);
+}
+
+:root[data-theme="eid-adha"] .welcome-banner::before {
+    content: "🐑";
+    position: absolute;
+    right: 9%;
+    bottom: -60px;
+    font-size: 230px;
+    opacity: 0.16;
+    transform: scaleX(-1);
+    pointer-events: none;
+}
+
+:root[data-theme="eid-adha"] .welcome-banner::after {
+    content: "✦     ✧     ✦";
+    position: absolute;
+    right: 40px;
+    top: 25px;
+    font-size: 38px;
+    color: #b8efc7;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+:root[data-theme="eid-adha"] .welcome-content h1 {
+    color: #effff3;
+}
+
+:root[data-theme="eid-adha"] .welcome-content h1 span {
+    color: #9ce6b2;
+}
+
+:root[data-theme="eid-adha"] .hero-core {
+    background: linear-gradient(145deg, #18764b, #0b3829);
+    border-color: #8be0a7;
+    color: #d9ffe4;
+}
+
+/* EXAMS — FOCUS MODE */
+:root[data-theme="exam"] .welcome-banner {
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(220, 55, 70, 0.25), transparent 45%),
+        linear-gradient(120deg, #250d18, #481522 70%, #35101e);
+    border: 1px solid rgba(255, 100, 115, 0.3);
+    box-shadow: 0 0 35px rgba(180, 35, 55, 0.15);
+}
+
+:root[data-theme="exam"] .welcome-banner::before {
+    content: "📚";
+    position: absolute;
+    right: 10%;
+    bottom: -55px;
+    font-size: 240px;
+    opacity: 0.13;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+:root[data-theme="exam"] .welcome-banner::after {
+    content: "✎     ✦     ✎";
+    position: absolute;
+    right: 35px;
+    top: 25px;
+    font-size: 38px;
+    color: #ff9da8;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+:root[data-theme="exam"] .welcome-content h1 {
+    color: #fff0f2;
+}
+
+:root[data-theme="exam"] .welcome-content h1 span {
+    color: #ff8795;
+}
+
+:root[data-theme="exam"] .hero-core {
+    background: linear-gradient(145deg, #a52b43, #461323);
+    border-color: #ff8795;
+    color: #fff0f2;
+}
+/* ==========================================
+   GLOBAL EVENT THEME COLORS
+========================================== */
+
+/* DEFAULT — ORIGINAL 4MS3 DESIGN */
+:root[data-theme="default"] {
+    --bg: #080d19;
+    --sidebar: #0c1424;
+    --panel: #101c30;
+    --panel-light: #14243b;
+    --text: #f2f6ff;
+    --muted: #8494ad;
+    --border: rgba(117, 151, 205, 0.15);
+}
+
+/* RAMADAN — MIDNIGHT BLUE & PURPLE */
+:root[data-theme="ramadan"] {
+    --bg: #08091a;
+    --sidebar: #0d1025;
+    --panel: #14152e;
+    --panel-light: #1d1b3b;
+    --text: #f1edff;
+    --muted: #aaa3c9;
+    --border: rgba(175, 145, 255, 0.18);
+}
+
+/* EID AL-FITR — BRIGHT GOLDEN ATMOSPHERE */
+:root[data-theme="eid-fitr"] {
+    --bg: #fff8e8;
+    --sidebar: #fff0c9;
+    --panel: #ffffff;
+    --panel-light: #fff5dc;
+    --text: #493718;
+    --muted: #8b754e;
+    --border: rgba(180, 130, 30, 0.2);
+}
+
+/* EID AL-ADHA — DEEP GREEN */
+:root[data-theme="eid-adha"] {
+    --bg: #071c16;
+    --sidebar: #0a281d;
+    --panel: #103526;
+    --panel-light: #174532;
+    --text: #edfff3;
+    --muted: #a1c8ae;
+    --border: rgba(105, 210, 140, 0.17);
+}
+
+/* EXAMS — DARK RED */
+:root[data-theme="exam"] {
+    --bg: #190a11;
+    --sidebar: #260e19;
+    --panel: #351421;
+    --panel-light: #461b2b;
+    --text: #fff0f2;
+    --muted: #c9a1aa;
+    --border: rgba(255, 105, 125, 0.18);
+}
+/* ==========================================
+   GLOBAL EVENT THEME — SITE-WIDE INTEGRATION
+========================================== */
+
+/* Main page */
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* Sidebar */
+.sidebar {
+    background: var(--sidebar);
+    border-color: var(--border);
+    transition:
+        transform 0.25s ease,
+        background 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.brand h2,
+.nav-link,
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text);
+}
+
+.nav-label,
+.brand small,
+.sidebar-bottom p {
+    color: var(--muted);
+}
+
+/* Navigation */
+.nav-link:hover {
+    background: color-mix(in srgb, var(--event-primary) 12%, transparent);
+}
+
+.nav-link.active {
+    background: color-mix(in srgb, var(--event-primary) 18%, transparent);
+    border-color: color-mix(in srgb, var(--event-primary) 35%, transparent);
+    box-shadow: inset 3px 0 var(--event-primary);
+}
+
+/* Topbar */
+.topbar {
+    background: color-mix(in srgb, var(--sidebar) 94%, transparent);
+    border-color: var(--border);
+}
+
+.breadcrumb,
+.section-date {
+    color: var(--muted);
+}
+
+/* Cards and panels */
+.stat-card,
+.quick-card,
+.panel,
+.member-card,
+.profile-info-card {
+    background: var(--panel);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.quick-card:hover,
+.member-card:hover {
+    background: var(--panel-light);
+    border-color: var(--event-primary);
+}
+
+/* Crew and profile banners */
+.crew-banner,
+.profile-banner {
+    background:
+        linear-gradient(
+            115deg,
+            var(--panel-light),
+            var(--panel) 65%,
+            color-mix(in srgb, var(--event-secondary) 30%, var(--panel))
+        );
+    border-color: var(--border);
+}
+
+/* Form controls */
+.crew-controls input,
+.crew-controls select {
+    background: var(--panel);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.crew-controls select option {
+    background: var(--panel);
+    color: var(--text);
+}
+
+/* Profile information */
+.profile-data-item {
+    background: color-mix(in srgb, var(--event-primary) 8%, var(--panel));
+    color: var(--text);
+}
+
+/* Accent colors */
+.brand-logo,
+.auth-logo {
+    background: linear-gradient(135deg, var(--event-primary), var(--event-secondary));
+}
+
+.brand h2 span,
+.welcome-content h1 span,
+.crew-banner h1 span,
+.profile-info-card strong,
+.footer span:first-child {
+    color: var(--event-primary);
+}
+
+/* Theme transitions */
+.sidebar {
+    transition:
+        transform 0.25s ease,
+        background 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease;
+}
+
+.topbar,
+.stat-card,
+.quick-card,
+.panel,
+.member-card,
+.profile-info-card,
+.crew-banner,
+.profile-banner {
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease;
+}
+
+/* EID AL-FITR — readable light interface */
+:root[data-theme="eid-fitr"] .nav-link {
+    color: #725b32;
+}
+
+:root[data-theme="eid-fitr"] .nav-link:hover,
+:root[data-theme="eid-fitr"] .nav-link.active {
+    color: #493718;
+}
+
+:root[data-theme="eid-fitr"] .topbar {
+    background: rgba(255, 240, 201, 0.96);
+}
+
+:root[data-theme="eid-fitr"] .menu-button {
+    color: #493718;
+}
+
+:root[data-theme="eid-fitr"] .stat-top,
+:root[data-theme="eid-fitr"] .empty-state h3,
+:root[data-theme="eid-fitr"] .quick-card h3 {
+    color: #493718;
+}
+
+:root[data-theme="eid-fitr"] .member-name,
+:root[data-theme="eid-fitr"] .section-heading h2,
+:root[data-theme="eid-fitr"] .panel-heading h2 {
+    color: #493718;
+}
+
+:root[data-theme="eid-fitr"] .member-role,
+:root[data-theme="eid-fitr"] .empty-state p {
+    color: #8b754e;
+}
+
+:root[data-theme="eid-fitr"] .auth-card {
+    background: #fff;
+    color: #493718;
+}
+
+:root[data-theme="eid-fitr"] .auth-form input {
+    background: #fffaf0;
+    color: #493718;
+}
+/* ==========================================
+   GLOBAL EVENT ATMOSPHERES
+========================================== */
+
+/* RAMADAN — NIGHT SKY */
+:root[data-theme="ramadan"] body {
+    background:
+        radial-gradient(ellipse at 80% 10%, rgba(105, 65, 170, 0.12), transparent 40%),
+        radial-gradient(ellipse at 15% 80%, rgba(55, 75, 160, 0.09), transparent 45%),
+        var(--bg);
+}
+
+:root[data-theme="ramadan"] .sidebar {
+    box-shadow: 8px 0 35px rgba(110, 75, 180, 0.08);
+}
+
+:root[data-theme="ramadan"] .panel,
+:root[data-theme="ramadan"] .stat-card,
+:root[data-theme="ramadan"] .quick-card,
+:root[data-theme="ramadan"] .member-card {
+    box-shadow: 0 5px 25px rgba(100, 65, 170, 0.07);
+}
+
+/* EID AL-FITR — GOLDEN LIGHT */
+:root[data-theme="eid-fitr"] body {
+    background:
+        radial-gradient(ellipse at 80% 10%, rgba(255, 203, 75, 0.16), transparent 40%),
+        radial-gradient(ellipse at 10% 90%, rgba(255, 225, 150, 0.2), transparent 45%),
+        var(--bg);
+}
+
+:root[data-theme="eid-fitr"] .sidebar {
+    box-shadow: 8px 0 30px rgba(180, 130, 30, 0.08);
+}
+
+:root[data-theme="eid-fitr"] .panel,
+:root[data-theme="eid-fitr"] .stat-card,
+:root[data-theme="eid-fitr"] .quick-card,
+:root[data-theme="eid-fitr"] .member-card {
+    box-shadow: 0 5px 20px rgba(180, 130, 30, 0.07);
+}
+
+/* EID AL-ADHA — GREEN ATMOSPHERE */
+:root[data-theme="eid-adha"] body {
+    background:
+        radial-gradient(ellipse at 80% 10%, rgba(35, 150, 85, 0.13), transparent 40%),
+        radial-gradient(ellipse at 10% 90%, rgba(25, 100, 65, 0.12), transparent 45%),
+        var(--bg);
+}
+
+:root[data-theme="eid-adha"] .sidebar {
+    box-shadow: 8px 0 35px rgba(30, 150, 85, 0.08);
+}
+
+:root[data-theme="eid-adha"] .panel,
+:root[data-theme="eid-adha"] .stat-card,
+:root[data-theme="eid-adha"] .quick-card,
+:root[data-theme="eid-adha"] .member-card {
+    box-shadow: 0 5px 25px rgba(30, 150, 85, 0.07);
+}
+
+/* EXAMS — RED FOCUS ATMOSPHERE */
+:root[data-theme="exam"] body {
+    background:
+        radial-gradient(ellipse at 80% 10%, rgba(200, 40, 65, 0.13), transparent 40%),
+        radial-gradient(ellipse at 10% 90%, rgba(130, 25, 50, 0.12), transparent 45%),
+        var(--bg);
+}
+
+:root[data-theme="exam"] .sidebar {
+    box-shadow: 8px 0 35px rgba(200, 40, 65, 0.08);
+}
+
+:root[data-theme="exam"] .panel,
+:root[data-theme="exam"] .stat-card,
+:root[data-theme="exam"] .quick-card,
+:root[data-theme="exam"] .member-card {
+    box-shadow: 0 5px 25px rgba(200, 40, 65, 0.07);
+}
+
+
+/* EID AL-FITR — WARM GOLDEN THEME */
+
+:root[data-theme="eid-fitr"] {
+    --bg: #211a0d;
+    --sidebar: #2c2211;
+    --panel: #382b16;
+    --panel-light: #493719;
+    --text: #fff3d5;
+    --muted: #c5ad7c;
+    --border: rgba(230, 181, 76, 0.18);
+
+    --event-primary: #e5b64d;
+    --event-secondary: #a97920;
+    --event-background: #211a0d;
+    --event-surface: #382b16;
+    --event-text: #fff3d5;
+}
+
+:root[data-theme="eid-fitr"] .topbar {
+    background: rgba(44, 34, 17, 0.96);
+}
+
+:root[data-theme="eid-fitr"] .nav-link,
+:root[data-theme="eid-fitr"] .nav-link:hover,
+:root[data-theme="eid-fitr"] .nav-link.active,
+:root[data-theme="eid-fitr"] .menu-button,
+:root[data-theme="eid-fitr"] .member-name,
+:root[data-theme="eid-fitr"] .section-heading h2,
+:root[data-theme="eid-fitr"] .panel-heading h2 {
+    color: var(--text);
+}
+
+:root[data-theme="eid-fitr"] .auth-card {
+    background: var(--panel);
+    color: var(--text);
+}
+
+:root[data-theme="eid-fitr"] .auth-form input {
+    background: var(--panel-light);
+    color: var(--text);
+}
+
+/* ==========================================
+   ALL THEME SIDEBAR LOGOS
+========================================== */
+
+.default-brand {
+    display: none;
+}
+
+#eventBrandLogo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    transform: scale(1.2);
+}
+
+.brand {
+    justify-content: center;
+    padding: 15px 10px 25px;
+}
+/* ==========================================
+   FULL-SCALE EVENT BACKGROUNDS
+========================================== */
+
+:root[data-theme="ramadan"] body {
+    background-image: url("/assets/themes/ramadan/background.jpg");
+}
+
+:root[data-theme="eid-fitr"] body {
+    background-image: url("/assets/themes/eid-fitr/background.jpg");
+}
+
+:root[data-theme="eid-adha"] body {
+    background-image: url("/assets/themes/eid-adha/background.jpg");
+}
+
+:root[data-theme="exam"] body {
+    background-image: url("/assets/themes/exam/background.jpg");
+}
+
+/* Shared background settings */
+:root[data-theme="ramadan"] body,
+:root[data-theme="eid-fitr"] body,
+:root[data-theme="eid-adha"] body,
+:root[data-theme="exam"] body {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+/* ==========================================
+   SIDEBAR — VERTICAL SCROLL
+========================================== */
+
+.sidebar {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--event-primary) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--event-primary);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+/* ==========================================
+   DEFAULT THEME — ORIGINAL COLORS RESTORED
+========================================== */
+
+:root[data-theme="default"] {
+    --blue: #287cff;
+    --event-primary: #287cff;
+    --event-secondary: #1450bb;
+}
+
+/* Original navigation */
+:root[data-theme="default"] .nav-link {
+    color: #9cacc4;
+}
+
+:root[data-theme="default"] .nav-link:hover {
+    color: white;
+    background: rgba(40, 124, 255, 0.08);
+}
+
+:root[data-theme="default"] .nav-link.active {
+    color: white;
+    background: linear-gradient(
+        90deg,
+        rgba(40, 124, 255, 0.2),
+        rgba(40, 124, 255, 0.04)
+    );
+    border-color: rgba(40, 124, 255, 0.25);
+}
+
+/* Original topbar */
+:root[data-theme="default"] .topbar {
+    background: rgba(8, 13, 25, 0.9);
+}
+
+:root[data-theme="default"] .breadcrumb {
+    color: #9babc3;
+}
+
+:root[data-theme="default"] .section-date {
+    color: #71839e;
+}
+
+/* Original welcome banner */
+:root[data-theme="default"] .welcome-content h1 span {
+    color: #438dff;
+}
+
+:root[data-theme="default"] .welcome-content h1 {
+    color: #f2f6ff;
+}
+
+:root[data-theme="default"] .hero-core {
+    background: linear-gradient(145deg, #2369ca, #101a30);
+    border-color: #438dff;
+}
+
+:root[data-theme="default"] .hero-ring {
+    border-top-color: rgba(70, 145, 255, 0.5);
+}
+
+:root[data-theme="default"] .banner-corner {
+    border-color: #e83d4f;
+}
+
+/* Original branding */
+:root[data-theme="default"] .brand h2 span {
+    color: #e83d4f;
+}
+
+:root[data-theme="default"] .brand-logo,
+:root[data-theme="default"] .auth-logo {
+    background: linear-gradient(135deg, #287cff, #1450bb);
+}
+
+/* Original buttons */
+:root[data-theme="default"] .primary-button,
+:root[data-theme="default"] .secondary-button {
+    background: linear-gradient(100deg, #287cff, #1553bd);
+}
+
+/* Original crew and profile accents */
+:root[data-theme="default"] .crew-banner h1 span {
+    color: #438dff;
+}
+
+:root[data-theme="default"] .member-card:not(.girl)::before {
+    background: #287cff;
+}
+
+:root[data-theme="default"] .member-number {
+    color: #75aaff;
+    background: rgba(40, 124, 255, 0.12);
+}
+
+:root[data-theme="default"] .member-avatar {
+    color: #8bbaff;
+    background: rgba(40, 124, 255, 0.14);
+    border-color: rgba(40, 124, 255, 0.3);
+}
+
+:root[data-theme="default"] .profile-avatar {
+    border-color: #438dff;
+    color: #75aaff;
+}
+
+:root[data-theme="default"] .profile-info-card strong {
+    color: #70a8ff;
+}
+
+/* Original footer */
+:root[data-theme="default"] .footer span:first-child {
+    color: #478fff;
+}
+
+/* Original login accents */
+:root[data-theme="default"] .auth-heading h1 span,
+:root[data-theme="default"] .auth-footer a,
+:root[data-theme="default"] .back-link {
+    color: #65a2ff;
+}
+
+:root[data-theme="default"] .auth-form input:focus {
+    border-color: #438dff;
+}
+/* ==========================================
+   DEFAULT THEME — ORIGINAL HERO DESIGN
+========================================== */
+
+/* Original welcome text */
+:root[data-theme="default"] .eyebrow,
+:root[data-theme="default"] .section-tag {
+    color: #60a0ff;
+}
+
+:root[data-theme="default"] .welcome-content h1 {
+    font-family: "Orbitron", sans-serif;
+    color: #f2f6ff;
+}
+
+:root[data-theme="default"] .welcome-content h1 span {
+    color: #438dff;
+}
+
+:root[data-theme="default"] .welcome-content p {
+    color: #b0bfd5;
+}
+
+/* Original background emblem */
+:root[data-theme="default"] .hero-core {
+    background: linear-gradient(145deg, #2369ca, #101a30);
+    border: 2px solid #438dff;
+    color: #f2f6ff;
+}
+
+:root[data-theme="default"] .ring-one {
+    border-left-color: #e83d4f;
+    border-right-color: transparent;
+}
+
+:root[data-theme="default"] .ring-two {
+    border-top-color: #e83d4f;
+    border-bottom-color: transparent;
+}
+
+:root[data-theme="default"] .hero-small-text {
+    color: #8aa6cf;
+}
+
+:root[data-theme="default"] .banner-corner {
+    border-right-color: #e83d4f;
+    border-bottom-color: #e83d4f;
+}
+
+/* Original welcome banner background */
+:root[data-theme="default"] .welcome-banner {
+    background: linear-gradient(
+        105deg,
+        #102b50 0%,
+        #101b34 52%,
+        #281528 100%
+    );
+    border: 1px solid rgba(65, 127, 237, 0.3);
+    box-shadow: none;
 }

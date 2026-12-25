@@ -16,6 +16,104 @@ let websiteIdeasFilter = "pending";
 
 let chatArchives = [];
 
+
+// ==========================================
+// ADMIN: EVENT THEME MANAGER
+// ==========================================
+
+const themeMessage = document.getElementById("adminThemeMessage");
+const themeButtons = document.querySelectorAll(".theme-select-button");
+
+const themeNames = {
+    ramadan: "RAMADAN MUBAREK",
+    "eid-fitr": "EID AL-FITR",
+    "eid-adha": "EID AL-ADHA",
+    exam: "EXAM SEASON",
+    default: "NORMAL THEME"
+};
+
+async function loadActiveTheme() {
+    try {
+        const response = await fetch("/api/theme");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not load active theme.");
+        }
+
+        updateThemeButtons(data.theme);
+
+    } catch (error) {
+        console.error("Theme loading error:", error);
+        themeMessage.textContent = error.message;
+    }
+}
+
+function updateThemeButtons(activeTheme) {
+    themeButtons.forEach(button => {
+        const isActive = button.dataset.theme === activeTheme;
+
+        button.textContent = isActive
+            ? "✓ ACTIVE THEME"
+            : button.dataset.theme === "default"
+                ? "RESTORE DEFAULT"
+                : "ACTIVATE THEME";
+
+        button.disabled = isActive;
+        button.classList.toggle("active", isActive);
+    });
+
+    themeMessage.textContent =
+        `CURRENT THEME: ${themeNames[activeTheme] || activeTheme}`;
+}
+
+async function activateTheme(theme) {
+    if (!themeNames[theme]) return;
+
+    if (!confirm(`Activate ${themeNames[theme]} for the entire website?`)) {
+        return;
+    }
+
+    themeMessage.textContent = "Activating theme...";
+
+    themeButtons.forEach(button => {
+        button.disabled = true;
+    });
+
+    try {
+        const response = await fetch("/api/admin/theme", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ theme })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not activate theme.");
+        }
+
+        updateThemeButtons(data.theme);
+
+        themeMessage.textContent =
+            `SUCCESS! ${themeNames[theme]} is now the active theme.`;
+
+    } catch (error) {
+        console.error("Theme activation error:", error);
+        themeMessage.textContent = error.message;
+        await loadActiveTheme();
+    }
+}
+
+themeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        activateTheme(button.dataset.theme);
+    });
+});
+
+
 // ==========================================
 // ADMIN: CLASS CHAT ARCHIVES
 // ==========================================
@@ -1213,6 +1311,7 @@ document.getElementById("refreshTierListAdmin").addEventListener(
 
     async function initializeAdmin() {
     await loadAdminDashboard();
+    await loadActiveTheme();
 
     if (!adminMessage.hidden) return;
 

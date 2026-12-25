@@ -482,3 +482,97 @@ if (activateForm) {
     });
 }
 
+// ==========================================
+// GLOBAL EVENT THEME
+// ==========================================
+
+function updateWelcomeTheme(theme) {
+    const title = document.getElementById("welcomeTitle");
+    const description = document.getElementById("welcomeDescription");
+
+    if (!title || !description) return;
+
+    const messages = {
+        default: {
+            title: 'WELCOME TO<br><span>4MS3 V2</span>',
+            description: "One class. One community. A whole new experience. Your class network starts here."
+        },
+        ramadan: {
+            title: 'RAMADAN<br><span>MOUBAREK</span>',
+            description: "Wishing the entire 4MS3 community a blessed and peaceful Ramadan."
+        },
+        "eid-fitr": {
+            title: '<span>SAHA EIDAK!</span>',
+            description: "Wishing everyone in 4MS3 a wonderful and joyful Eid al-Fitr!"
+        },
+        "eid-adha": {
+            title: '<span>SAHA EIDAK!</span>',
+            description: "Wishing everyone in 4MS3 a wonderful and joyful Eid al-Adha!"
+        },
+        exam: {
+            title: 'TIME TO<br><span>STUDY!</span>',
+            description: "Stay focused, prepare well, and give your best. Good luck to everyone!"
+        }
+    };
+
+    const message = messages[theme] || messages.default;
+
+    title.innerHTML = message.title;
+    description.textContent = message.description;
+}
+
+async function loadWebsiteTheme() {
+    try {
+        const response = await fetch("/api/theme");
+
+        if (!response.ok) {
+            throw new Error("Could not load website theme.");
+        }
+
+        const data = await response.json();
+
+        const allowedThemes = [
+            "default",
+            "ramadan",
+            "eid-fitr",
+            "eid-adha",
+            "exam"
+        ];
+
+        const theme = allowedThemes.includes(data.theme)
+            ? data.theme
+            : "default";
+
+        document.documentElement.dataset.theme = theme;
+updateWelcomeTheme(theme);
+updateBrandLogo(theme);
+
+    } catch (error) {
+        console.error("Website theme loading error:", error);
+        document.documentElement.dataset.theme = "default";
+updateWelcomeTheme("default");
+updateBrandLogo("default");
+    }
+}
+
+function updateBrandLogo(theme) {
+    const logo = document.getElementById("eventBrandLogo");
+
+    if (!logo) return;
+
+    const logos = {
+    default: "/assets/themes/default/logo.png",
+    ramadan: "/assets/themes/ramadan/logo.png",
+    "eid-fitr": "/assets/themes/eid-fitr/logo.png",
+    "eid-adha": "/assets/themes/eid-adha/logo.png",
+    exam: "/assets/themes/exam/logo.png"
+};
+
+    if (logos[theme]) {
+        logo.src = logos[theme];
+    } else {
+        logo.removeAttribute("src");
+    }
+}
+
+loadWebsiteTheme();

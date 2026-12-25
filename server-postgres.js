@@ -375,6 +375,55 @@ app.get("/api/admin/check", requireAdmin, (req, res) => {
 });
 
 // ==========================================
+// EVENT THEME API
+// ==========================================
+
+// Public: Get the currently active theme
+app.get("/api/theme", asyncHandler(async (req, res) => {
+    const result = await getOne(
+        "SELECT active_theme FROM website_theme WHERE id = 1"
+    );
+
+    res.json({
+        theme: result ? result.active_theme : "default"
+    });
+}));
+
+// Admin: Change the active website theme
+app.put("/api/admin/theme", requireAdmin, asyncHandler(async (req, res) => {
+    if (!checkOrigin(req, res)) return;
+
+    const { theme } = req.body || {};
+
+    const allowedThemes = [
+        "default",
+        "ramadan",
+        "eid-fitr",
+        "eid-adha",
+        "exam"
+    ];
+
+    if (!allowedThemes.includes(theme)) {
+        return res.status(400).json({
+            error: "Invalid theme selected."
+        });
+    }
+
+    await pool.query(`
+        UPDATE website_theme
+        SET active_theme = $1,
+            updated_at = NOW()
+        WHERE id = 1
+    `, [theme]);
+
+    res.json({
+        success: true,
+        theme,
+        message: "Website theme updated successfully!"
+    });
+}));
+
+// ==========================================
 // ADMIN: MEMBERS AND PROFILES
 // ==========================================
 
@@ -1598,6 +1647,33 @@ app.use((error, req, res, next) => {
 
 async function startServer() {
     await pool.query("SELECT 1");
+
+        // ==========================================
+    // EVENT THEME DATABASE
+    // ==========================================
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS website_theme (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            active_theme TEXT NOT NULL DEFAULT 'default'
+                CHECK (active_theme IN (
+                    'default',
+                    'ramadan',
+                    'eid-fitr',
+                    'eid-adha',
+                    'exam'
+                )),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+    `);
+
+    await pool.query(`
+        INSERT INTO website_theme (id, active_theme)
+        VALUES (1, 'default')
+        ON CONFLICT (id) DO NOTHING;
+    `);
+
+    console.log("Event Theme database ready.");
 
     // ==========================================
     // CLASS CHAT DATABASE

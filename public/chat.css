@@ -575,3 +575,225 @@
         gap: 9px;
     }
 }
+
+/* ==========================================
+   GLOBAL EVENT THEME — CLASS CHAT
+========================================== */
+
+/* Main chat container */
+.chat-container {
+    background: var(--panel);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+/* Chat banner */
+.chat-banner {
+    border-color: var(--border);
+}
+
+/* Chat header */
+.chat-header {
+    background: var(--panel-light);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+/* Chat notice */
+.chat-notice {
+    background: color-mix(
+        in srgb,
+        var(--event-primary) 10%,
+        var(--panel)
+    );
+    border-color: var(--border);
+    color: var(--text);
+}
+
+/* Message area */
+.chat-messages {
+    background: transparent;
+}
+
+/* Message cards — preserve gender colors */
+.chat-message.boy .chat-message-banner {
+    border-color: rgba(40, 124, 255, 0.35);
+}
+
+.chat-message.girl .chat-message-banner {
+    border-color: rgba(255, 105, 180, 0.35);
+}
+
+/* Message text */
+.chat-message-text,
+.chat-message-author,
+.chat-message-time {
+    color: inherit;
+}
+
+/* Theme-aware composer */
+.chat-composer {
+    background: var(--panel);
+    border-color: var(--border);
+}
+
+/* Input */
+#chatInput {
+    background: var(--panel-light);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+#chatInput:focus {
+    border-color: var(--event-primary);
+}
+
+/* Send button */
+#sendMessageButton {
+    background: linear-gradient(
+        110deg,
+        var(--event-primary),
+        var(--event-secondary)
+    );
+}
+
+/* Smooth transitions */
+.chat-container,
+.chat-header,
+.chat-notice,
+.chat-composer,
+#chatInput,
+#sendMessageButton {
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+/* ==========================================
+   EVENT BACKGROUNDS — CLASS CHAT
+========================================== */
+
+:root[data-theme="ramadan"] .chat-messages {
+    background-image: url("/assets/themes/ramadan/background.jpg");
+}
+
+:root[data-theme="eid-fitr"] .chat-messages {
+    background-image: url("/assets/themes/eid-fitr/background.jpg");
+}
+
+:root[data-theme="eid-adha"] .chat-messages {
+    background-image: url("/assets/themes/eid-adha/background.jpg");
+}
+
+:root[data-theme="exam"] .chat-messages {
+    background-image: url("/assets/themes/exam/background.jpg");
+}
+
+.chat-messages {
+    background-size: cover;
+    background-position: center;
+    background-attachment: local;
+    background-repeat: no-repeat;
+}
+/* ==========================================
+   EVENT-THEMED CHAT MESSAGE BUBBLES
+========================================== */
+
+/* RAMADAN — Midnight purple */
+:root[data-theme="ramadan"] .chat-message.boy .chat-message-banner {
+    background: linear-gradient(120deg, #29265f, #191b42);
+}
+
+:root[data-theme="ramadan"] .chat-message.girl .chat-message-banner {
+    background: linear-gradient(120deg, #633b70, #382449);
+}
+
+/* EID AL-FITR — Royal gold */
+:root[data-theme="eid-fitr"] .chat-message.boy .chat-message-banner {
+    background: linear-gradient(120deg, #66501e, #423213);
+}
+
+:root[data-theme="eid-fitr"] .chat-message.girl .chat-message-banner {
+    background: linear-gradient(120deg, #76503c, #493025);
+}
+
+/* EID AL-ADHA — Emerald green */
+:root[data-theme="eid-adha"] .chat-message.boy .chat-message-banner {
+    background: linear-gradient(120deg, #15543d, #0c382a);
+}
+
+:root[data-theme="eid-adha"] .chat-message.girl .chat-message-banner {
+    background: linear-gradient(120deg, #604052, #39283e);
+}
+
+/* EXAM — Dark red */
+:root[data-theme="exam"] .chat-message.boy .chat-message-banner {
+    background: linear-gradient(120deg, #652538, #3d1726);
+}
+
+:root[data-theme="exam"] .chat-message.girl .chat-message-banner {
+    background: linear-gradient(120deg, #71334a, #482033);
+}
+
+/* Smooth bubble transitions */
+.chat-message-banner {
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+/* ==========================================
+   EVENT THEME — CHAT CONTROLS
+========================================== */
+
+/* Group avatar */
+:root[data-theme="ramadan"] .chat-group-avatar {
+    background: linear-gradient(135deg, #7864d9, #30265f);
+}
+
+:root[data-theme="eid-fitr"] .chat-group-avatar {
+    background: linear-gradient(135deg, #e5b64d, #90651d);
+}
+
+:root[data-theme="eid-adha"] .chat-group-avatar {
+    background: linear-gradient(135deg, #32a875, #145638);
+}
+
+:root[data-theme="exam"] .chat-group-avatar {
+    background: linear-gradient(135deg, #d94c68, #762337);
+}
+
+/* Refresh button */
+.chat-refresh:hover {
+    background: var(--event-primary);
+    color: white;
+}
+
+/* Date separators */
+.chat-date-divider span {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+/* Input focus */
+.chat-input-wrapper:focus-within {
+    border-color: var(--event-primary);
+}
+
+/* Send button */
+.chat-send-button {
+    background: linear-gradient(
+        135deg,
+        var(--event-primary),
+        var(--event-secondary)
+    );
+}
+
+/* Loading spinner */
+.chat-loader {
+    border-top-color: var(--event-primary);
+}
+
+/* Scrollbar */
+.chat-messages {
+    scrollbar-color: var(--event-secondary) transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: var(--event-secondary);
+}
